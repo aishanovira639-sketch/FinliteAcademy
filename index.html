@@ -137,7 +137,7 @@
 
     <script>
         // --- 1. DATA & STATE MANAGEMENT ---
-        const STORAGE_KEY = 'finlite_academy_release_v2'; 
+        const STORAGE_KEY = 'finlite_academy_release_v3_login_flow'; // Kunci baru untuk mereset alur agar login muncul di awal
 
         // Data Modul
         const modulesDatabase = [
@@ -150,140 +150,149 @@
                 content: { 
                     article: `
                         <div class="prose dark:prose-invert max-w-none">
-                            <h2 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-purple-600 mb-6">Mengenal Financial Technology (Fintech): Inovasi Digital di Dunia Keuangan</h2>
-
-                            <!-- Section: Intro -->
-                            <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-2xl mb-8 border border-blue-100 dark:border-blue-800">
-                                <h3 class="text-xl font-bold text-blue-800 dark:text-blue-300 mb-3 flex items-center gap-2">
+                            <h2 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-purple-600 mb-4">Mengenal Financial Technology (Fintech)</h2>
+                            <p class="text-lg font-medium text-gray-500 dark:text-gray-400 mb-8">Inovasi Digital di Dunia Keuangan</p>
+                            
+                            <!-- Bagian 1: Definisi -->
+                            <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-2xl mb-8 border border-blue-100 dark:border-blue-800 relative overflow-hidden">
+                                <div class="absolute top-0 right-0 p-4 opacity-10"><i data-lucide="zap" class="w-24 h-24 text-blue-500"></i></div>
+                                <h3 class="text-xl font-bold text-blue-800 dark:text-blue-300 mb-3 flex items-center gap-2 relative z-10">
                                     <i data-lucide="info" class="w-5 h-5"></i> Apa Itu Fintech?
                                 </h3>
-                                <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
-                                    Financial Technology atau Fintech merupakan hasil perpaduan antara jasa keuangan dan teknologi digital yang bertujuan untuk mempermudah, mempercepat, serta meningkatkan efisiensi layanan keuangan. Kehadiran fintech telah mengubah model bisnis keuangan yang sebelumnya bersifat konvensional—seperti transaksi tatap muka dan uang tunai—menjadi layanan digital yang dapat diakses kapan saja dan di mana saja.
+                                <p class="text-gray-700 dark:text-gray-300 leading-relaxed relative z-10">
+                                    <strong>Financial Technology (Fintech)</strong> merupakan hasil perpaduan antara jasa keuangan dan teknologi digital yang bertujuan untuk mempermudah, mempercepat, serta meningkatkan efisiensi layanan keuangan. 
+                                    Kehadiran fintech telah mengubah model bisnis keuangan yang sebelumnya bersifat konvensional (tatap muka, uang tunai) menjadi layanan digital yang dapat diakses kapan saja dan di mana saja.
                                 </p>
-                                <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
-                                    Saat ini, aktivitas seperti pembayaran, transfer dana, menabung, hingga investasi dapat dilakukan dalam hitungan detik melalui smartphone. Inovasi ini menjadikan fintech bagian vital masyarakat modern.
-                                </p>
+                                <div class="mt-4 bg-white dark:bg-slate-800 p-4 rounded-xl border border-blue-100 dark:border-blue-700 relative z-10">
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">
+                                        Saat ini, berbagai aktivitas seperti pembayaran, transfer dana, menabung, hingga investasi dapat dilakukan hanya dalam hitungan detik melalui smartphone.
+                                    </p>
+                                </div>
                             </div>
 
-                            <!-- Section: Mengapa Berkembang -->
+                            <!-- Bagian 2: Mengapa Berkembang -->
                             <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Mengapa Fintech Bisa Berkembang?</h3>
-                            <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
-                                Perkembangan fintech tak lepas dari gaya hidup masyarakat yang bergantung pada teknologi informasi. Kebutuhan akan solusi cepat, praktis, dan efisien mendorong inovasi ini. Fintech menjawab masalah seperti keterbatasan waktu ke bank, jarak geografis, hingga kualitas layanan, membuat transaksi lebih mudah, ekonomis, dan efektif tanpa mengurangi keamanan.
+                            <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+                                Perkembangan fintech tidak terlepas dari perubahan gaya hidup masyarakat yang semakin bergantung pada teknologi informasi. Kebutuhan akan layanan yang <strong>cepat, praktis, dan efisien</strong> mendorong munculnya solusi keuangan berbasis digital.
                             </p>
+                            <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
+                                Fintech menjawab berbagai permasalahan transaksi keuangan seperti:
+                            </p>
+                            <ul class="grid md:grid-cols-3 gap-4 mb-8">
+                                <li class="bg-gray-50 dark:bg-slate-800 p-4 rounded-xl border border-gray-200 dark:border-slate-700 text-center">
+                                    <i data-lucide="clock" class="w-8 h-8 mx-auto mb-2 text-primary-500"></i>
+                                    <span class="text-sm font-semibold">Keterbatasan Waktu</span>
+                                </li>
+                                <li class="bg-gray-50 dark:bg-slate-800 p-4 rounded-xl border border-gray-200 dark:border-slate-700 text-center">
+                                    <i data-lucide="map-pin" class="w-8 h-8 mx-auto mb-2 text-primary-500"></i>
+                                    <span class="text-sm font-semibold">Jarak Geografis</span>
+                                </li>
+                                <li class="bg-gray-50 dark:bg-slate-800 p-4 rounded-xl border border-gray-200 dark:border-slate-700 text-center">
+                                    <i data-lucide="thumbs-up" class="w-8 h-8 mx-auto mb-2 text-primary-500"></i>
+                                    <span class="text-sm font-semibold">Efisiensi Layanan</span>
+                                </li>
+                            </ul>
 
-                            <!-- Section: Perkembangan di Indonesia -->
-                            <div class="flex flex-col md:flex-row gap-6 mb-8 items-center">
-                                <div class="flex-1">
-                                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3">Perkembangan di Indonesia</h3>
-                                    <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
-                                        Fintech di Indonesia mulai tumbuh sejak pertengahan 2000-an dan melesat setelah berdirinya <strong>Asosiasi Fintech Indonesia (AFTECH)</strong> pada 2015. Kepercayaan masyarakat pun terus meningkat.
-                                    </p>
-                                    <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
-                                        OJK mencatat ratusan perusahaan fintech terdaftar. Pada 2017, fintech syariah juga mulai berkembang, memperluas jangkauan layanan keuangan digital berbasis prinsip Islam.
-                                    </p>
-                                </div>
-                                <div class="w-full md:w-1/3 bg-gray-100 dark:bg-slate-700 p-4 rounded-xl text-center">
-                                    <i data-lucide="trending-up" class="w-16 h-16 text-primary-500 mx-auto mb-2"></i>
-                                    <p class="text-sm font-bold text-gray-500 dark:text-gray-400">Pertumbuhan Pesat</p>
-                                    <p class="text-xs text-gray-400">Sejak 2015</p>
-                                </div>
+                            <!-- Bagian 3: Perkembangan di Indonesia -->
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Perkembangan di Indonesia</h3>
+                            <div class="border-l-4 border-primary-500 pl-4 mb-8 space-y-4">
+                                <p class="text-gray-600 dark:text-gray-300">
+                                    Fintech di Indonesia mulai berkembang sejak pertengahan tahun 2000-an dan tumbuh pesat setelah terbentuknya <strong>Asosiasi Fintech Indonesia (AFTECH)</strong> pada tahun 2015.
+                                </p>
+                                <p class="text-gray-600 dark:text-gray-300">
+                                    Otoritas Jasa Keuangan (OJK) mencatat ratusan perusahaan fintech terdaftar. Pada tahun 2017, fintech syariah juga mulai berkembang memperluas jangkauan layanan berbasis prinsip Islam.
+                                </p>
                             </div>
 
-                            <!-- Section: Dasar Hukum -->
+                            <!-- Bagian 4: Dasar Hukum -->
                             <div class="bg-amber-50 dark:bg-amber-900/20 p-6 rounded-2xl mb-8 border border-amber-100 dark:border-amber-800">
                                 <h3 class="text-xl font-bold text-amber-800 dark:text-amber-400 mb-4 flex items-center gap-2">
-                                    <i data-lucide="scale" class="w-5 h-5"></i> Dasar Hukum Fintech di Indonesia
+                                    <i data-lucide="scale" class="w-5 h-5"></i> Dasar Hukum Fintech
                                 </h3>
-                                <p class="text-gray-700 dark:text-gray-300 mb-4 text-sm">Regulasi Bank Indonesia untuk memastikan aktivitas aman dan tertib:</p>
+                                <p class="text-sm text-amber-900/70 dark:text-amber-300/70 mb-3">Diatur secara resmi oleh pemerintah melalui Bank Indonesia:</p>
                                 <ul class="space-y-3">
-                                    <li class="flex items-start gap-3 bg-white dark:bg-slate-800 p-3 rounded-lg shadow-sm">
-                                        <div class="min-w-[4px] h-full bg-amber-400 rounded-full"></div>
-                                        <span class="text-sm text-gray-700 dark:text-gray-200"><strong>PBI No. 18/40/PBI/2016</strong> tentang Penyelenggaraan Pemrosesan Transaksi Pembayaran</span>
+                                    <li class="flex gap-3 bg-white dark:bg-slate-800 p-3 rounded-lg shadow-sm">
+                                        <i data-lucide="file-text" class="w-5 h-5 text-amber-500 flex-shrink-0"></i>
+                                        <span class="text-sm text-gray-700 dark:text-gray-300"><strong>PBI No. 18/40/PBI/2016</strong> tentang Penyelenggaraan Pemrosesan Transaksi Pembayaran</span>
                                     </li>
-                                    <li class="flex items-start gap-3 bg-white dark:bg-slate-800 p-3 rounded-lg shadow-sm">
-                                        <div class="min-w-[4px] h-full bg-amber-400 rounded-full"></div>
-                                        <span class="text-sm text-gray-700 dark:text-gray-200"><strong>PBI No. 18/17/PBI/2016</strong> tentang Uang Elektronik</span>
+                                    <li class="flex gap-3 bg-white dark:bg-slate-800 p-3 rounded-lg shadow-sm">
+                                        <i data-lucide="file-text" class="w-5 h-5 text-amber-500 flex-shrink-0"></i>
+                                        <span class="text-sm text-gray-700 dark:text-gray-300"><strong>PBI No. 18/17/PBI/2016</strong> tentang Uang Elektronik</span>
                                     </li>
-                                    <li class="flex items-start gap-3 bg-white dark:bg-slate-800 p-3 rounded-lg shadow-sm">
-                                        <div class="min-w-[4px] h-full bg-amber-400 rounded-full"></div>
-                                        <span class="text-sm text-gray-700 dark:text-gray-200"><strong>SE BI No. 18/22/DKSP</strong> tentang Penyelenggaraan Layanan Keuangan Digital</span>
+                                    <li class="flex gap-3 bg-white dark:bg-slate-800 p-3 rounded-lg shadow-sm">
+                                        <i data-lucide="file-text" class="w-5 h-5 text-amber-500 flex-shrink-0"></i>
+                                        <span class="text-sm text-gray-700 dark:text-gray-300"><strong>SE BI No. 18/22/DKSP</strong> tentang Penyelenggaraan Layanan Keuangan Digital</span>
                                     </li>
                                 </ul>
                             </div>
 
-                            <!-- Section: Manfaat (Grid Layout) -->
-                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-6 text-center">Manfaat Fintech</h3>
-                            <div class="grid md:grid-cols-3 gap-6 mb-10">
-                                <!-- Card 1 -->
-                                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-md border-t-4 border-blue-500 hover:-translate-y-1 transition duration-300">
-                                    <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mb-4 text-blue-600"><i data-lucide="user" class="w-5 h-5"></i></div>
-                                    <h4 class="font-bold text-lg mb-3 dark:text-white">Bagi Konsumen</h4>
-                                    <ul class="text-sm text-gray-600 dark:text-gray-300 space-y-2 list-disc list-inside">
-                                        <li>Akses lebih mudah & cepat</li>
+                            <!-- Bagian 5: Manfaat -->
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Manfaat Fintech</h3>
+                            <div class="grid md:grid-cols-3 gap-6 mb-8">
+                                <!-- Card Konsumen -->
+                                <div class="bg-white dark:bg-slate-800 p-5 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700">
+                                    <div class="bg-green-100 w-10 h-10 rounded-full flex items-center justify-center mb-3 text-green-600"><i data-lucide="user" class="w-5 h-5"></i></div>
+                                    <h4 class="font-bold mb-2 dark:text-white">Bagi Konsumen</h4>
+                                    <ul class="text-sm text-gray-600 dark:text-gray-400 list-disc list-inside space-y-1">
+                                        <li>Akses mudah & cepat</li>
                                         <li>Produk beragam</li>
-                                        <li>Biaya transaksi terjangkau</li>
+                                        <li>Biaya terjangkau</li>
                                     </ul>
                                 </div>
-                                <!-- Card 2 -->
-                                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-md border-t-4 border-green-500 hover:-translate-y-1 transition duration-300">
-                                    <div class="w-10 h-10 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mb-4 text-green-600"><i data-lucide="briefcase" class="w-5 h-5"></i></div>
-                                    <h4 class="font-bold text-lg mb-3 dark:text-white">Bagi Pelaku Usaha</h4>
-                                    <ul class="text-sm text-gray-600 dark:text-gray-300 space-y-2 list-disc list-inside">
+                                <!-- Card Pelaku Usaha -->
+                                <div class="bg-white dark:bg-slate-800 p-5 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700">
+                                    <div class="bg-purple-100 w-10 h-10 rounded-full flex items-center justify-center mb-3 text-purple-600"><i data-lucide="briefcase" class="w-5 h-5"></i></div>
+                                    <h4 class="font-bold mb-2 dark:text-white">Bagi Pelaku Usaha</h4>
+                                    <ul class="text-sm text-gray-600 dark:text-gray-400 list-disc list-inside space-y-1">
                                         <li>Rantai transaksi sederhana</li>
-                                        <li>Tekan biaya operasional</li>
-                                        <li>Efisiensi pengelolaan uang</li>
+                                        <li>Hemat biaya operasional</li>
+                                        <li>Efisiensi pengelolaan</li>
                                     </ul>
                                 </div>
-                                <!-- Card 3 -->
-                                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-md border-t-4 border-purple-500 hover:-translate-y-1 transition duration-300">
-                                    <div class="w-10 h-10 bg-purple-100 dark:bg-purple-900/30 rounded-full flex items-center justify-center mb-4 text-purple-600"><i data-lucide="flag" class="w-5 h-5"></i></div>
-                                    <h4 class="font-bold text-lg mb-3 dark:text-white">Bagi Negara</h4>
-                                    <ul class="text-sm text-gray-600 dark:text-gray-300 space-y-2 list-disc list-inside">
-                                        <li>Dorong inklusi keuangan</li>
-                                        <li>Percepat perputaran uang</li>
-                                        <li>Dukung strategi SNKI</li>
+                                <!-- Card Negara -->
+                                <div class="bg-white dark:bg-slate-800 p-5 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700">
+                                    <div class="bg-orange-100 w-10 h-10 rounded-full flex items-center justify-center mb-3 text-orange-600"><i data-lucide="flag" class="w-5 h-5"></i></div>
+                                    <h4 class="font-bold mb-2 dark:text-white">Bagi Negara</h4>
+                                    <ul class="text-sm text-gray-600 dark:text-gray-400 list-disc list-inside space-y-1">
+                                        <li>Mendorong inklusi keuangan</li>
+                                        <li>Perputaran ekonomi cepat</li>
+                                        <li>Mendukung SNKI</li>
                                     </ul>
                                 </div>
                             </div>
 
-                            <!-- Section: Peran Fintech & BI -->
+                            <!-- Bagian 6: Peran & Pengawasan -->
                             <div class="grid md:grid-cols-2 gap-8 mb-8">
                                 <div>
                                     <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">Peran dalam Sistem Pembayaran</h3>
-                                    <ul class="space-y-2">
-                                        <li class="flex gap-2 items-start text-gray-600 dark:text-gray-300 text-sm"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500 mt-0.5"></i> Platform pembayaran digital</li>
-                                        <li class="flex gap-2 items-start text-gray-600 dark:text-gray-300 text-sm"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500 mt-0.5"></i> Dukung settlement & kliring</li>
-                                        <li class="flex gap-2 items-start text-gray-600 dark:text-gray-300 text-sm"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500 mt-0.5"></i> Pengelolaan investasi efisien</li>
-                                        <li class="flex gap-2 items-start text-gray-600 dark:text-gray-300 text-sm"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500 mt-0.5"></i> Kurangi risiko konvensional</li>
+                                    <ul class="space-y-2 text-gray-600 dark:text-gray-300">
+                                        <li class="flex gap-2"><i data-lucide="check-circle" class="w-5 h-5 text-primary-500"></i> Platform pembayaran digital</li>
+                                        <li class="flex gap-2"><i data-lucide="check-circle" class="w-5 h-5 text-primary-500"></i> Settlement dan kliring</li>
+                                        <li class="flex gap-2"><i data-lucide="check-circle" class="w-5 h-5 text-primary-500"></i> Pengelolaan investasi efisien</li>
+                                        <li class="flex gap-2"><i data-lucide="check-circle" class="w-5 h-5 text-primary-500"></i> Mengurangi risiko konvensional</li>
                                     </ul>
                                 </div>
                                 <div>
                                     <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">Peran Bank Indonesia</h3>
-                                    <ul class="space-y-2">
-                                        <li class="flex gap-2 items-start text-gray-600 dark:text-gray-300 text-sm"><i data-lucide="shield-check" class="w-4 h-4 text-blue-500 mt-0.5"></i> Fasilitator ekosistem digital</li>
-                                        <li class="flex gap-2 items-start text-gray-600 dark:text-gray-300 text-sm"><i data-lucide="shield-check" class="w-4 h-4 text-blue-500 mt-0.5"></i> Pantau penyelenggara fintech</li>
-                                        <li class="flex gap-2 items-start text-gray-600 dark:text-gray-300 text-sm"><i data-lucide="shield-check" class="w-4 h-4 text-blue-500 mt-0.5"></i> Lindungi data konsumen</li>
-                                        <li class="flex gap-2 items-start text-gray-600 dark:text-gray-300 text-sm"><i data-lucide="shield-check" class="w-4 h-4 text-blue-500 mt-0.5"></i> Koordinasi lintas otoritas</li>
+                                    <ul class="space-y-2 text-gray-600 dark:text-gray-300">
+                                        <li class="flex gap-2"><i data-lucide="shield" class="w-5 h-5 text-emerald-500"></i> Fasilitator ekosistem digital</li>
+                                        <li class="flex gap-2"><i data-lucide="shield" class="w-5 h-5 text-emerald-500"></i> Pemantauan penyelenggara fintech</li>
+                                        <li class="flex gap-2"><i data-lucide="shield" class="w-5 h-5 text-emerald-500"></i> Perlindungan data konsumen</li>
                                     </ul>
                                 </div>
                             </div>
 
                             <!-- Kesimpulan -->
-                            <div class="bg-gray-100 dark:bg-slate-700 p-6 rounded-2xl mb-8">
-                                <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Kesimpulan</h3>
-                                <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
-                                    Fintech merupakan inovasi penting yang mengubah akses layanan keuangan. Dengan dukungan teknologi, regulasi yang jelas, serta pengawasan otoritas, fintech diharapkan mampu meningkatkan literasi dan inklusi keuangan masyarakat Indonesia secara berkelanjutan.
+                            <div class="bg-gradient-to-r from-gray-900 to-gray-800 text-white p-6 rounded-2xl mb-8">
+                                <h3 class="font-bold text-lg mb-2">Kesimpulan</h3>
+                                <p class="text-gray-300 text-sm leading-relaxed">
+                                    Fintech merupakan inovasi penting yang mengubah cara masyarakat mengakses layanan keuangan. Dengan dukungan teknologi, regulasi yang jelas, serta pengawasan otoritas, fintech diharapkan mampu meningkatkan literasi dan inklusi keuangan Indonesia secara berkelanjutan.
                                 </p>
                             </div>
 
-                            <!-- Sumber -->
-                            <div class="mt-8 pt-4 border-t border-gray-200 dark:border-gray-700 text-xs text-gray-500 dark:text-gray-400">
-                                <p class="font-bold mb-2">Sumber Referensi:</p>
-                                <ul class="list-none space-y-1">
-                                    <li>• Bank Indonesia. <a href="https://www.bi.go.id/id/edukasi/Pages/mengenal-Financial-Teknologi.aspx" target="_blank" class="text-primary-600 hover:underline">Mengenal Financial Teknologi</a></li>
-                                    <li>• OCBC NISP. <a href="https://www.ocbc.id/id/article/2021/07/12/fintech-adalah" target="_blank" class="text-primary-600 hover:underline">Fintech – Pengertian, Manfaat, Jenis & Dasar Hukum</a></li>
-                                    <li>• IBM Think. <a href="https://www.ibm.com/id-id/think/topics/fintech" target="_blank" class="text-primary-600 hover:underline">Apa itu fintech?</a></li>
-                                </ul>
+                            <div class="text-xs text-gray-400 italic border-t pt-4 dark:border-slate-700">
+                                <p class="font-bold">Sumber:</p>
+                                <p>Bank Indonesia (Mengenal Financial Teknologi), OCBC NISP (Apa itu Fintech), IBM Think.</p>
                             </div>
                         </div>
                     `, 
@@ -291,15 +300,15 @@
                     infographic: "infografis1.png", 
                     quiz: [
                         { q: "Apa kepanjangan dari Fintech?", options: ["Financial Technology", "Finance Technic", "Final Technology", "Fast Tech"], a: 0 },
-                        { q: "Manakah yang BUKAN jenis Fintech?", options: ["P2P Lending", "Crowdfunding", "Traditional Banking", "E-Wallet"], a: 2 },
-                        { q: "Aplikasi seperti GoPay dan OVO termasuk kategori?", options: ["Investment", "Payment Gateway", "Insurtech", "Crowdfunding"], a: 1 },
-                        { q: "Apa tujuan utama Fintech?", options: ["Mempersulit transaksi", "Mempermudah layanan keuangan", "Menghapus uang tunai total", "Membuat bank bangkrut"], a: 1 },
-                        { q: "P2P Lending menghubungkan siapa?", options: ["Bank dan Pemerintah", "Peminjam dan Pemberi Pinjaman", "Penjual dan Pembeli", "Guru dan Murid"], a: 1 },
-                        { q: "OJK adalah singkatan dari?", options: ["Otoritas Jasa Keuangan", "Organisasi Jasa Kredit", "Otoritas Jual Kredit", "Operasi Jasa Keuangan"], a: 0 },
-                        { q: "Istilah 'Unbanked' berarti?", options: ["Orang yang punya banyak bank", "Orang yang anti bank", "Orang yang tidak memiliki akses bank", "Bank yang tutup"], a: 2 },
-                        { q: "Apa risiko utama pinjaman online ilegal?", options: ["Bunga rendah", "Data pribadi aman", "Bunga tinggi & intimidasi", "Proses lama"], a: 2 },
-                        { q: "Crowdfunding biasanya digunakan untuk?", options: ["Menabung sendiri", "Penggalangan dana sosial/proyek", "Transfer antar bank", "Membayar pajak"], a: 1 },
-                        { q: "Teknologi apa yang sering mendasari Fintech modern?", options: ["Mesin Uap", "Internet & Mobile App", "Telegraf", "Radio"], a: 1 }
+                        { q: "Apa tujuan utama dari Fintech?", options: ["Mempersulit transaksi", "Mempermudah dan mempercepat layanan keuangan", "Menghilangkan peran bank total", "Meningkatkan biaya administrasi"], a: 1 },
+                        { q: "Kapan asosiasi AFTECH terbentuk di Indonesia?", options: ["2010", "2015", "2020", "2000"], a: 1 },
+                        { q: "Lembaga apa yang mengawasi Fintech legal di Indonesia?", options: ["KPK", "OJK (Otoritas Jasa Keuangan)", "Polisi", "Kementerian Pertahanan"], a: 1 },
+                        { q: "Apa yang dimaksud dengan 'Unbanked'?", options: ["Orang yang anti bank", "Masyarakat yang belum memiliki akses ke layanan bank", "Bank yang bangkrut", "Orang yang punya banyak rekening"], a: 1 },
+                        { q: "Manakah yang merupakan manfaat Fintech bagi konsumen?", options: ["Biaya transaksi lebih mahal", "Proses lambat", "Akses layanan lebih mudah dan cepat", "Pilihan produk terbatas"], a: 2 },
+                        { q: "Fintech Syariah beroperasi berdasarkan prinsip apa?", options: ["Kapitalis", "Prinsip-prinsip Islam", "Sosialis", "Liberal"], a: 1 },
+                        { q: "Peraturan Bank Indonesia No. 18/40/PBI/2016 mengatur tentang?", options: ["Penyelenggaraan Pemrosesan Transaksi Pembayaran", "Pajak Fintech", "Investasi Ilegal", "Impor Barang"], a: 0 },
+                        { q: "Apa peran Fintech bagi pelaku usaha?", options: ["Menambah beban operasional", "Menyederhanakan rantai transaksi", "Membuat rugi", "Mempersulit manajemen"], a: 1 },
+                        { q: "Teknologi apa yang menjadi pendorong utama Fintech?", options: ["Mesin Uap", "Internet dan Smartphone", "Radio", "Televisi"], a: 1 }
                     ] 
                 } 
             }, 
@@ -312,100 +321,137 @@
                 content: { 
                     article: `
                         <div class="prose dark:prose-invert max-w-none">
-                            <h2 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-600 mb-6">Transformasi Keuangan Digital: Ragam Jenis Fintech dan Manfaatnya</h2>
-
-                            <!-- Intro -->
-                            <div class="bg-emerald-50 dark:bg-emerald-900/20 p-6 rounded-2xl mb-8 border border-emerald-100 dark:border-emerald-800">
-                                <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
-                                    Pernah membayar belanja hanya dengan scan QR? Atau mengirim uang tanpa harus ke bank? Tanpa disadari, aktivitas tersebut adalah bagian dari <strong>Financial Technology (Fintech)</strong>, sebuah inovasi yang telah mengubah cara masyarakat Indonesia mengelola keuangan di era digital.
+                            <!-- Judul & Intro -->
+                            <!-- UBAH WARNA DI SINI: Hijau ke Biru -->
+                            <h2 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 mb-6">Transformasi Keuangan Digital</h2>
+                            <p class="text-xl font-medium text-gray-600 dark:text-gray-300 mb-8">Ragam Jenis Fintech dan Manfaatnya bagi Masyarakat Indonesia</p>
+                            
+                            <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-2xl mb-10 border border-blue-100 dark:border-blue-800 relative overflow-hidden">
+                                <div class="absolute top-0 right-0 p-4 opacity-10"><i data-lucide="smartphone" class="w-32 h-32 text-blue-500 transform rotate-12"></i></div>
+                                <p class="text-gray-700 dark:text-gray-300 leading-relaxed text-lg relative z-10">
+                                    Pernah membayar belanja hanya dengan scan QR? Atau mengirim uang tanpa harus ke bank? Tanpa disadari, aktivitas tersebut adalah bagian dari <strong>Financial Technology (Fintech)</strong>.
                                 </p>
-                                <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
-                                    Fintech merupakan gabungan antara teknologi dan layanan keuangan yang dirancang untuk memberikan solusi finansial yang lebih cepat, praktis, dan mudah diakses. Seiring berkembangnya kebutuhan masyarakat akan layanan serba digital, fintech hadir dengan berbagai jenis layanan yang menjawab kebutuhan tersebut.
+                                <p class="text-gray-600 dark:text-gray-400 mt-4 relative z-10 text-sm">
+                                    Fintech hadir menggabungkan teknologi dan layanan keuangan untuk memberikan solusi yang lebih cepat, praktis, dan mudah diakses.
                                 </p>
                             </div>
 
-                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Jenis-Jenis Fintech di Indonesia</h3>
+                            <!-- Grid Jenis Fintech -->
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
+                                <i data-lucide="layers" class="w-6 h-6 text-blue-600"></i> Jenis-Jenis Fintech di Indonesia
+                            </h3>
                             
-                            <div class="grid md:grid-cols-2 gap-6 mb-8">
-                                <!-- 1. P2P -->
-                                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700">
-                                    <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mb-4 text-blue-600"><i data-lucide="users" class="w-5 h-5"></i></div>
-                                    <h4 class="font-bold text-lg mb-2 dark:text-white">1. Peer-to-Peer (P2P) Lending</h4>
-                                    <p class="text-sm text-gray-600 dark:text-gray-300 mb-3">Layanan peminjaman dana online yang menghubungkan pemberi dan penerima pinjaman secara langsung.</p>
-                                    <div class="bg-yellow-50 dark:bg-yellow-900/20 p-3 rounded-lg border border-yellow-100 dark:border-yellow-800 flex gap-2 items-start">
-                                         <i data-lucide="alert-triangle" class="w-4 h-4 text-yellow-600 mt-0.5 flex-shrink-0"></i>
-                                         <p class="text-xs text-yellow-700 dark:text-yellow-400">Pastikan platform terdaftar di OJK untuk menghindari risiko ilegal.</p>
+                            <div class="grid md:grid-cols-2 gap-6 mb-12">
+                                <!-- Item 1 -->
+                                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                                    <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center mb-4 text-blue-600"><i data-lucide="users" class="w-6 h-6"></i></div>
+                                    <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">1. Peer-to-Peer (P2P) Lending</h4>
+                                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                                        Layanan pinjam meminjam dana secara online. Membantu masyarakat/UMKM mendapat modal lebih cepat dibanding bank konvensional.
+                                    </p>
+                                    <div class="mt-3 text-xs bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-300 px-3 py-1 rounded-full inline-block font-medium">
+                                        ⚠️ Waspada Fintech Ilegal
                                     </div>
                                 </div>
 
-                                <!-- 2. Crowdfunding -->
-                                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700">
-                                    <div class="w-10 h-10 bg-purple-100 dark:bg-purple-900/30 rounded-full flex items-center justify-center mb-4 text-purple-600"><i data-lucide="heart-handshake" class="w-5 h-5"></i></div>
-                                    <h4 class="font-bold text-lg mb-2 dark:text-white">2. Crowdfunding</h4>
-                                    <p class="text-sm text-gray-600 dark:text-gray-300">Mempertemukan pihak yang butuh dana dengan pendana/donatur. Digunakan untuk kegiatan sosial, proyek kreatif, hingga usaha rintisan.</p>
+                                <!-- Item 2 -->
+                                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                                    <div class="w-12 h-12 bg-orange-100 dark:bg-orange-900/30 rounded-xl flex items-center justify-center mb-4 text-orange-600"><i data-lucide="heart-handshake" class="w-6 h-6"></i></div>
+                                    <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">2. Crowdfunding</h4>
+                                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                                        Platform urun dana (patungan) untuk donasi sosial, proyek kreatif, atau pendanaan usaha rintisan secara massal.
+                                    </p>
                                 </div>
 
-                                <!-- 3. Microfinancing -->
-                                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700">
-                                    <div class="w-10 h-10 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mb-4 text-green-600"><i data-lucide="sprout" class="w-5 h-5"></i></div>
-                                    <h4 class="font-bold text-lg mb-2 dark:text-white">3. Microfinancing</h4>
-                                    <p class="text-sm text-gray-600 dark:text-gray-300">Fokus pada penyediaan modal bagi masyarakat menengah ke bawah atau usaha mikro yang belum terlayani bank secara optimal.</p>
+                                <!-- Item 3 -->
+                                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                                    <div class="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-xl flex items-center justify-center mb-4 text-green-600"><i data-lucide="store" class="w-6 h-6"></i></div>
+                                    <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">3. Microfinancing</h4>
+                                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                                        Layanan keuangan mikro untuk masyarakat kelas menengah ke bawah yang belum terjangkau bank (unbanked), membantu modal usaha kecil.
+                                    </p>
                                 </div>
 
-                                <!-- 4. Market Comparison -->
-                                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700">
-                                    <div class="w-10 h-10 bg-orange-100 dark:bg-orange-900/30 rounded-full flex items-center justify-center mb-4 text-orange-600"><i data-lucide="scale" class="w-5 h-5"></i></div>
-                                    <h4 class="font-bold text-lg mb-2 dark:text-white">4. Market Comparison & Planner</h4>
-                                    <p class="text-sm text-gray-600 dark:text-gray-300">Bantu membandingkan produk keuangan (pinjaman, asuransi, investasi) dan merencanakan keuangan sesuai kebutuhan.</p>
-                                </div>
-                                
-                                <!-- 5. Digital Payment -->
-                                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700">
-                                    <div class="w-10 h-10 bg-cyan-100 dark:bg-cyan-900/30 rounded-full flex items-center justify-center mb-4 text-cyan-600"><i data-lucide="smartphone" class="w-5 h-5"></i></div>
-                                    <h4 class="font-bold text-lg mb-2 dark:text-white">5. Digital Payment System</h4>
-                                    <p class="text-sm text-gray-600 dark:text-gray-300">Paling populer! Bayar pulsa, listrik, belanja, dan cicilan tanpa uang tunai. Sangat mendukung inklusi keuangan.</p>
+                                <!-- Item 4 -->
+                                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                                    <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-xl flex items-center justify-center mb-4 text-purple-600"><i data-lucide="scale" class="w-6 h-6"></i></div>
+                                    <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">4. Market Comparison</h4>
+                                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                                        Membandingkan produk keuangan (asuransi, pinjaman, investasi) agar pengguna bisa memilih yang paling sesuai kebutuhan dan budget.
+                                    </p>
                                 </div>
 
-                                <!-- 6. Investasi -->
-                                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700">
-                                    <div class="w-10 h-10 bg-rose-100 dark:bg-rose-900/30 rounded-full flex items-center justify-center mb-4 text-rose-600"><i data-lucide="trending-up" class="w-5 h-5"></i></div>
-                                    <h4 class="font-bold text-lg mb-2 dark:text-white">6. Fintech Investasi</h4>
-                                    <p class="text-sm text-gray-600 dark:text-gray-300">Akses mudah ke reksa dana, saham, emas, dan aset digital lewat aplikasi. Mendorong perencanaan keuangan jangka panjang.</p>
+                                <!-- Item 5 -->
+                                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                                    <div class="w-12 h-12 bg-indigo-100 dark:bg-indigo-900/30 rounded-xl flex items-center justify-center mb-4 text-indigo-600"><i data-lucide="qr-code" class="w-6 h-6"></i></div>
+                                    <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">5. Digital Payment</h4>
+                                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                                        Pembayaran tagihan (listrik, pulsa) dan belanja tanpa uang tunai (cashless) yang praktis. Contoh: E-wallet & QRIS.
+                                    </p>
                                 </div>
-                                
-                                <!-- 7. Bank Digital -->
-                                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 md:col-span-2">
+
+                                <!-- Item 6 -->
+                                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                                    <div class="w-12 h-12 bg-teal-100 dark:bg-teal-900/30 rounded-xl flex items-center justify-center mb-4 text-teal-600"><i data-lucide="trending-up" class="w-6 h-6"></i></div>
+                                    <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">6. Fintech Investasi</h4>
+                                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                                        Memudahkan akses investasi (saham, reksa dana, emas) lewat aplikasi dengan modal minim, mendorong perencanaan jangka panjang.
+                                    </p>
+                                </div>
+
+                                <!-- Item 7 -->
+                                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 hover:shadow-lg transition-all duration-300 hover:-translate-y-1 md:col-span-2">
                                     <div class="flex items-start gap-4">
-                                        <div class="w-10 h-10 bg-indigo-100 dark:bg-indigo-900/30 rounded-full flex items-center justify-center flex-shrink-0 text-indigo-600"><i data-lucide="landmark" class="w-5 h-5"></i></div>
+                                        <div class="w-12 h-12 bg-slate-100 dark:bg-slate-700 rounded-xl flex-shrink-0 flex items-center justify-center text-slate-600 dark:text-white"><i data-lucide="landmark" class="w-6 h-6"></i></div>
                                         <div>
-                                            <h4 class="font-bold text-lg mb-2 dark:text-white">7. Bank Digital</h4>
-                                            <p class="text-sm text-gray-600 dark:text-gray-300">Layanan perbankan 100% digital tanpa kantor cabang fisik. Mulai dari buka rekening hingga kelola uang, semua di aplikasi. Efisien dan modern.</p>
+                                            <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">7. Bank Digital</h4>
+                                            <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                                                Layanan perbankan 100% digital tanpa kantor cabang fisik. Buka rekening hingga kelola keuangan sepenuhnya via aplikasi smartphone.
+                                            </p>
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Kesimpulan -->
-                            <div class="bg-gray-100 dark:bg-slate-700 p-6 rounded-2xl mb-8">
-                                <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Kesimpulan</h3>
-                                <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
-                                    Beragam jenis fintech yang berkembang di Indonesia menunjukkan bahwa teknologi keuangan memiliki peran penting dalam mendukung aktivitas ekonomi masyarakat. Dengan pemanfaatan yang tepat dan didukung oleh regulasi yang jelas, fintech dapat menjadi solusi finansial yang inklusif, efisien, dan berkelanjutan.
+                            <div class="bg-gradient-to-r from-blue-800 to-indigo-900 text-white p-8 rounded-3xl mb-8 shadow-xl relative overflow-hidden">
+                                <div class="absolute right-0 top-0 w-32 h-32 bg-white/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2"></div>
+                                <h3 class="font-bold text-xl mb-3 relative z-10">Kesimpulan</h3>
+                                <p class="text-blue-50 text-sm leading-relaxed relative z-10">
+                                    Beragam jenis fintech yang berkembang di Indonesia menunjukkan peran penting teknologi dalam ekonomi. Dengan pemanfaatan tepat dan dukungan regulasi, fintech menjadi solusi finansial yang <strong>inklusif, efisien, dan berkelanjutan</strong> bagi seluruh masyarakat Indonesia.
                                 </p>
                             </div>
 
                             <!-- Sumber -->
-                            <div class="mt-8 pt-4 border-t border-gray-200 dark:border-gray-700 text-xs text-gray-500 dark:text-gray-400">
-                                <p class="font-bold mb-2">Sumber Referensi:</p>
-                                <ul class="list-none space-y-1">
-                                    <li>• Kementerian Keuangan RI. <a href="https://www.djkn.kemenkeu.go.id/kpknl-semarang/baca-artikel/16528/Transformasi-Keuangan-melalui-Fintech-Solusi-Finansial-bagi-Masyarakat-Indonesia.html" target="_blank" class="text-primary-600 hover:underline">Transformasi Keuangan melalui Fintech</a></li>
-                                    <li>• Universitas Bakrie. <a href="https://bakrie.ac.id/articles/426-kenalan-dengan-jenis-jenis-financial-technology-di-indonesia.html" target="_blank" class="text-primary-600 hover:underline">Kenalan dengan Jenis-jenis Financial Technology</a></li>
+                            <div class="border-t dark:border-slate-700 pt-6">
+                                <p class="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Sumber Referensi:</p>
+                                <ul class="space-y-2 text-xs text-gray-500 dark:text-gray-400">
+                                    <li class="flex gap-2">
+                                        <i data-lucide="link" class="w-3 h-3 flex-shrink-0 mt-0.5"></i>
+                                        <a href="https://www.djkn.kemenkeu.go.id/kpknl-semarang/baca-artikel/16528/Transformasi-Keuangan-melalui-Fintech-Solusi-Finansial-bagi-Masyarakat-Indonesia.html" target="_blank" class="hover:text-primary-600 underline">Kemenkeu RI (DJKN) - Transformasi Keuangan melalui Fintech</a>
+                                    </li>
+                                    <li class="flex gap-2">
+                                        <i data-lucide="link" class="w-3 h-3 flex-shrink-0 mt-0.5"></i>
+                                        <a href="https://bakrie.ac.id/articles/426-kenalan-dengan-jenis-jenis-financial-technology-di-indonesia.html" target="_blank" class="hover:text-primary-600 underline">Universitas Bakrie - Kenalan dengan Jenis-jenis Fintech</a>
+                                    </li>
                                 </ul>
                             </div>
                         </div>
                     `,
                     video: "https://www.youtube.com/embed/N-0_sDq_hM0?si=placeholder", 
                     infographic: "infografis2.png", 
-                    quiz: [] 
+                    quiz: [
+                        { q: "Apa itu P2P Lending?", options: ["Layanan pinjam meminjam uang secara online", "Layanan jual beli barang", "Aplikasi chatting", "Game online"], a: 0 },
+                        { q: "Layanan Fintech untuk penggalangan dana massal disebut?", options: ["E-Wallet", "Crowdfunding", "Insurtech", "Banking"], a: 1 },
+                        { q: "Apa target utama dari Microfinancing?", options: ["Perusahaan multinasional", "Masyarakat kelas menengah ke bawah/UMKM", "Pemerintah", "Bank Besar"], a: 1 },
+                        { q: "Manakah contoh penggunaan Digital Payment System?", options: ["Membayar dengan uang logam", "Barter barang", "Scan QRIS untuk belanja", "Menulis cek"], a: 2 },
+                        { q: "Apa fungsi dari Market Comparison?", options: ["Membandingkan produk keuangan", "Jual beli saham", "Meminjam uang", "Transfer saldo"], a: 0 },
+                        { q: "Apa karakteristik utama Bank Digital?", options: ["Banyak cabang fisik", "Layanan 100% digital tanpa cabang fisik", "Hanya buka jam 8-3", "Tidak punya aplikasi"], a: 1 },
+                        { q: "Mengapa kita harus waspada pada P2P Lending?", options: ["Bunganya selalu 0%", "Ada risiko fintech ilegal/tidak terdaftar OJK", "Prosesnya terlalu cepat", "Tidak ada risiko"], a: 1 },
+                        { q: "Fintech Investasi memudahkan akses ke instrumen seperti?", options: ["Reksa dana dan Saham", "Mobil dan Motor", "Sembako", "Pakaian"], a: 0 },
+                        { q: "Apa dampak sistem pembayaran digital bagi inklusi keuangan?", options: ["Menghambat akses", "Mendukung masyarakat yang belum punya rekening bank", "Hanya untuk orang kaya", "Tidak ada dampak"], a: 1 },
+                        { q: "Platform Crowdfunding di Indonesia sering digunakan untuk?", options: ["Donasi sosial dan proyek kreatif", "Membayar pajak", "Belanja bulanan", "Game"], a: 0 }
+                    ] 
                 } 
             },
             { 
@@ -417,118 +463,144 @@
                 content: { 
                     article: `
                         <div class="prose dark:prose-invert max-w-none">
-                            <h2 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-orange-600 mb-6">Data Aman, Transaksi Nyaman: Cara Fintech Melindungi Keamanan dan Privasi Pengguna</h2>
-
-                            <!-- Intro -->
-                            <div class="bg-slate-50 dark:bg-slate-800 p-6 rounded-2xl mb-8 border border-slate-200 dark:border-slate-700">
-                                <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
-                                    Pernah merasa khawatir data pribadi kamu bocor saat menggunakan aplikasi keuangan digital? Kekhawatiran tersebut sangat wajar. Di era digital saat ini, layanan financial technology (fintech) semakin berkembang pesat. Namun, di balik kemudahan tersebut, terdapat tantangan besar terkait <strong>keamanan dan privasi data pengguna</strong>.
-                                </p>
-                                <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
-                                    Berbagai data sensitif seperti identitas pribadi, informasi rekening, hingga riwayat transaksi tersimpan dalam sistem fintech. Oleh karena itu, keamanan digital menjadi faktor krusial dalam menjaga kepercayaan masyarakat.
+                            <!-- Judul Utama -->
+                            <!-- UBAH WARNA DI SINI: Merah ke Biru -->
+                            <h2 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 mb-6">Data Aman, Transaksi Nyaman</h2>
+                            <p class="text-xl font-medium text-gray-600 dark:text-gray-300 mb-8">Cara Fintech Melindungi Keamanan dan Privasi Pengguna</p>
+                            
+                            <!-- Intro Box -->
+                            <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-2xl mb-8 border border-blue-100 dark:border-blue-800 relative overflow-hidden">
+                                <div class="absolute top-0 right-0 p-4 opacity-10"><i data-lucide="lock" class="w-32 h-32 text-blue-500 transform -rotate-12"></i></div>
+                                <p class="text-gray-700 dark:text-gray-300 leading-relaxed relative z-10">
+                                    Pernah merasa khawatir data pribadi kamu bocor saat menggunakan aplikasi keuangan digital? Kekhawatiran tersebut sangat wajar. Di era digital, <strong>keamanan digital</strong> menjadi faktor krusial dalam menjaga kepercayaan masyarakat terhadap layanan keuangan berbasis teknologi.
                                 </p>
                             </div>
 
-                            <!-- Importance -->
-                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Mengapa Keamanan dan Privasi Data Sangat Penting?</h3>
-                            <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
-                                Seiring meningkatnya penggunaan fintech, risiko kejahatan siber juga semakin tinggi. Jika data pengguna tidak dilindungi dengan baik, dampaknya bisa sangat serius, mulai dari penipuan digital, penyalahgunaan identitas, hingga kerugian finansial. Selain merugikan pengguna, kebocoran data juga dapat merusak reputasi perusahaan fintech.
+                            <!-- Mengapa Penting -->
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Mengapa Privasi Data Sangat Penting?</h3>
+                            <p class="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+                                Seiring meningkatnya penggunaan fintech, risiko kejahatan siber juga semakin tinggi. Jika data pengguna tidak dilindungi dengan baik, dampaknya bisa sangat serius:
                             </p>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+                                <div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-gray-200 dark:border-slate-700 text-center shadow-sm">
+                                    <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mx-auto mb-2 text-blue-600"><i data-lucide="alert-triangle" class="w-5 h-5"></i></div>
+                                    <p class="font-bold text-sm text-gray-800 dark:text-white">Penipuan Digital</p>
+                                </div>
+                                <div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-gray-200 dark:border-slate-700 text-center shadow-sm">
+                                    <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mx-auto mb-2 text-blue-600"><i data-lucide="user-x" class="w-5 h-5"></i></div>
+                                    <p class="font-bold text-sm text-gray-800 dark:text-white">Penyalahgunaan Identitas</p>
+                                </div>
+                                <div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-gray-200 dark:border-slate-700 text-center shadow-sm">
+                                    <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mx-auto mb-2 text-blue-600"><i data-lucide="dollar-sign" class="w-5 h-5"></i></div>
+                                    <p class="font-bold text-sm text-gray-800 dark:text-white">Kerugian Finansial</p>
+                                </div>
+                            </div>
 
-                            <!-- Threats -->
-                            <div class="mb-10">
-                                <h3 class="text-xl font-bold text-red-600 dark:text-red-400 mb-4 flex items-center gap-2">
-                                    <i data-lucide="alert-octagon" class="w-6 h-6"></i> Ancaman Keamanan Digital
+                            <!-- Ancaman Keamanan -->
+                            <div class="bg-slate-50 dark:bg-slate-800 p-6 rounded-2xl mb-10 border border-slate-200 dark:border-slate-700">
+                                <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-4 flex items-center gap-2">
+                                    <i data-lucide="shield-alert" class="w-6 h-6 text-blue-500"></i> Ancaman Keamanan Digital
                                 </h3>
-                                <div class="grid md:grid-cols-2 gap-4">
-                                    <div class="bg-red-50 dark:bg-red-900/20 p-4 rounded-xl border border-red-100 dark:border-red-800 flex items-start gap-3">
-                                        <i data-lucide="user-x" class="w-5 h-5 text-red-500 mt-1"></i>
-                                        <span class="text-sm text-gray-700 dark:text-gray-200">Peretasan sistem dan pencurian data pribadi</span>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start gap-3">
+                                        <i data-lucide="x-circle" class="w-5 h-5 text-blue-500 mt-0.5 flex-shrink-0"></i>
+                                        <span class="text-sm text-gray-600 dark:text-gray-300"><strong>Peretasan & Pencurian Data:</strong> Akses ilegal ke basis data pengguna.</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i data-lucide="x-circle" class="w-5 h-5 text-blue-500 mt-0.5 flex-shrink-0"></i>
+                                        <span class="text-sm text-gray-600 dark:text-gray-300"><strong>Phishing:</strong> Penipuan untuk mencuri akun dengan menyamar sebagai pihak resmi.</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <i data-lucide="x-circle" class="w-5 h-5 text-blue-500 mt-0.5 flex-shrink-0"></i>
+                                        <span class="text-sm text-gray-600 dark:text-gray-300"><strong>Ransomware:</strong> Serangan yang mengunci sistem dan meminta tebusan.</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Strategi Keamanan -->
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">5 Strategi Perlindungan Data</h3>
+                            <div class="space-y-4 mb-10">
+                                <!-- Strategi 1 -->
+                                <div class="flex gap-4 p-4 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700">
+                                    <div class="flex-shrink-0 w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center text-blue-600"><i data-lucide="key" class="w-6 h-6"></i></div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900 dark:text-white mb-1">1. Enkripsi Data</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">Melindungi data agar tidak terbaca pihak tak berwenang, baik saat disimpan maupun ditransmisikan.</p>
                                     </div>
-                                    <div class="bg-red-50 dark:bg-red-900/20 p-4 rounded-xl border border-red-100 dark:border-red-800 flex items-start gap-3">
-                                        <i data-lucide="database" class="w-5 h-5 text-red-500 mt-1"></i>
-                                        <span class="text-sm text-gray-700 dark:text-gray-200">Akses ilegal ke basis data pengguna</span>
+                                </div>
+                                <!-- Strategi 2 -->
+                                <div class="flex gap-4 p-4 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700">
+                                    <div class="flex-shrink-0 w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center text-green-600"><i data-lucide="shield-check" class="w-6 h-6"></i></div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900 dark:text-white mb-1">2. Otentikasi Dua Faktor (2FA)</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">Verifikasi dua tahap (misal: Password + OTP/Biometrik) untuk lapisan keamanan ekstra.</p>
                                     </div>
-                                    <div class="bg-red-50 dark:bg-red-900/20 p-4 rounded-xl border border-red-100 dark:border-red-800 flex items-start gap-3">
-                                        <i data-lucide="mail-warning" class="w-5 h-5 text-red-500 mt-1"></i>
-                                        <span class="text-sm text-gray-700 dark:text-gray-200">Penipuan digital (Phishing) & penyalahgunaan akun</span>
+                                </div>
+                                <!-- Strategi 3 -->
+                                <div class="flex gap-4 p-4 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700">
+                                    <div class="flex-shrink-0 w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-full flex items-center justify-center text-purple-600"><i data-lucide="activity" class="w-6 h-6"></i></div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900 dark:text-white mb-1">3. Pemantauan Real-Time (AI)</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">Menggunakan kecerdasan buatan untuk mendeteksi pola transaksi mencurigakan secara langsung.</p>
                                     </div>
-                                    <div class="bg-red-50 dark:bg-red-900/20 p-4 rounded-xl border border-red-100 dark:border-red-800 flex items-start gap-3">
-                                        <i data-lucide="lock" class="w-5 h-5 text-red-500 mt-1"></i>
-                                        <span class="text-sm text-gray-700 dark:text-gray-200">Ransomware (serangan pengunci sistem)</span>
+                                </div>
+                                <!-- Strategi 4 -->
+                                <div class="flex gap-4 p-4 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700">
+                                    <div class="flex-shrink-0 w-12 h-12 bg-orange-100 dark:bg-orange-900/30 rounded-full flex items-center justify-center text-orange-600"><i data-lucide="file-text" class="w-6 h-6"></i></div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900 dark:text-white mb-1">4. Kepatuhan Regulasi</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">Wajib mematuhi aturan perlindungan data untuk memastikan pengelolaan yang bertanggung jawab.</p>
+                                    </div>
+                                </div>
+                                <!-- Strategi 5 -->
+                                <div class="flex gap-4 p-4 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700">
+                                    <div class="flex-shrink-0 w-12 h-12 bg-teal-100 dark:bg-teal-900/30 rounded-full flex items-center justify-center text-teal-600"><i data-lucide="book-open" class="w-6 h-6"></i></div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900 dark:text-white mb-1">5. Edukasi Pengguna</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">Memberikan edukasi agar pengguna waspada terhadap penipuan dan paham cara menjaga akun.</p>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Strategies -->
-                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Strategi Perlindungan Data Fintech</h3>
-                            <div class="space-y-4 mb-8">
-                                <div class="flex gap-4 p-4 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700">
-                                    <div class="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center text-green-600 flex-shrink-0 font-bold text-lg">1</div>
-                                    <div>
-                                        <h4 class="font-bold text-gray-900 dark:text-white text-lg">Enkripsi Data</h4>
-                                        <p class="text-sm text-gray-600 dark:text-gray-300">Mengubah data menjadi kode acak agar tidak dapat dibaca pihak tak berwenang, baik saat disimpan maupun dikirim.</p>
-                                    </div>
-                                </div>
-                                <div class="flex gap-4 p-4 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700">
-                                    <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center text-blue-600 flex-shrink-0 font-bold text-lg">2</div>
-                                    <div>
-                                        <h4 class="font-bold text-gray-900 dark:text-white text-lg">Otentikasi Dua Faktor (2FA)</h4>
-                                        <p class="text-sm text-gray-600 dark:text-gray-300">Wajib verifikasi dua tahap (misal: password + kode OTP/biometrik) untuk lapisan keamanan ganda.</p>
-                                    </div>
-                                </div>
-                                <div class="flex gap-4 p-4 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700">
-                                    <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-full flex items-center justify-center text-purple-600 flex-shrink-0 font-bold text-lg">3</div>
-                                    <div>
-                                        <h4 class="font-bold text-gray-900 dark:text-white text-lg">Pemantauan Real-Time (AI)</h4>
-                                        <p class="text-sm text-gray-600 dark:text-gray-300">Menggunakan kecerdasan buatan untuk mendeteksi pola transaksi mencurigakan secara instan.</p>
-                                    </div>
-                                </div>
-                                <div class="flex gap-4 p-4 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700">
-                                    <div class="w-12 h-12 bg-orange-100 dark:bg-orange-900/30 rounded-full flex items-center justify-center text-orange-600 flex-shrink-0 font-bold text-lg">4</div>
-                                    <div>
-                                        <h4 class="font-bold text-gray-900 dark:text-white text-lg">Kepatuhan Regulasi</h4>
-                                        <p class="text-sm text-gray-600 dark:text-gray-300">Mematuhi aturan perlindungan data untuk memastikan pengelolaan yang aman dan bertanggung jawab.</p>
-                                    </div>
-                                </div>
-                                <div class="flex gap-4 p-4 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700">
-                                    <div class="w-12 h-12 bg-cyan-100 dark:bg-cyan-900/30 rounded-full flex items-center justify-center text-cyan-600 flex-shrink-0 font-bold text-lg">5</div>
-                                    <div>
-                                        <h4 class="font-bold text-gray-900 dark:text-white text-lg">Edukasi Pengguna</h4>
-                                        <p class="text-sm text-gray-600 dark:text-gray-300">Memberikan wawasan kepada pengguna agar waspada terhadap penipuan dan menjaga kerahasiaan akun.</p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Trust -->
-                            <div class="mb-8">
-                                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Keamanan sebagai Kunci Kepercayaan</h3>
-                                <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
-                                    Keamanan bukan hanya tugas IT, tapi budaya perusahaan. Sistem yang kuat membangun kepercayaan, mencegah kejahatan, dan menjaga keberlangsungan bisnis di tengah persaingan ketat.
+                            <!-- Kesimpulan -->
+                            <div class="bg-gradient-to-r from-blue-800 to-indigo-800 text-white p-8 rounded-3xl mb-8 shadow-xl relative overflow-hidden">
+                                <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+                                <h3 class="font-bold text-xl mb-3 relative z-10">Kesimpulan</h3>
+                                <p class="text-blue-50 text-sm leading-relaxed relative z-10">
+                                    Keamanan dan privasi data merupakan <strong>fondasi utama</strong> dalam ekosistem fintech. Dengan penerapan teknologi keamanan yang tepat, kepatuhan regulasi, serta edukasi berkelanjutan, fintech dapat memberikan layanan yang tidak hanya inovatif, tetapi juga aman dan terpercaya.
                                 </p>
                             </div>
 
-                            <!-- Conclusion -->
-                            <div class="bg-gray-100 dark:bg-slate-700 p-6 rounded-2xl mb-8">
-                                <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Kesimpulan</h3>
-                                <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
-                                    Keamanan dan privasi data merupakan fondasi utama dalam ekosistem fintech. Dengan penerapan teknologi tepat, kepatuhan regulasi, serta edukasi pengguna, fintech dapat memberikan layanan inovatif yang aman dan terpercaya.
-                                </p>
-                            </div>
-
-                            <!-- Sources -->
-                            <div class="mt-8 pt-4 border-t border-gray-200 dark:border-gray-700 text-xs text-gray-500 dark:text-gray-400">
-                                <p class="font-bold mb-2">Sumber Referensi:</p>
-                                <ul class="list-none space-y-1">
-                                    <li>• BINUS University. <a href="https://sis.binus.ac.id/2019/11/20/cara-fintech-menjaga-keamanan-dan-privacy-data-pelanggan/" target="_blank" class="text-primary-600 hover:underline">Cara Fintech Menjaga Keamanan Data</a></li>
-                                    <li>• BTECH. <a href="https://btech.id/id/news/the-importance-of-digital-security-for-the-fintech-industry/" target="_blank" class="text-primary-600 hover:underline">The Importance of Digital Security</a></li>
+                            <!-- Sumber -->
+                            <div class="border-t dark:border-slate-700 pt-6">
+                                <p class="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Sumber Referensi:</p>
+                                <ul class="space-y-2 text-xs text-gray-500 dark:text-gray-400">
+                                    <li class="flex gap-2">
+                                        <i data-lucide="link" class="w-3 h-3 flex-shrink-0 mt-0.5"></i>
+                                        <a href="https://sis.binus.ac.id/2019/11/20/cara-fintech-menjaga-keamanan-dan-privacy-data-pelanggan/" target="_blank" class="hover:text-primary-600 underline">BINUS University - Cara Fintech Menjaga Keamanan</a>
+                                    </li>
+                                    <li class="flex gap-2">
+                                        <i data-lucide="link" class="w-3 h-3 flex-shrink-0 mt-0.5"></i>
+                                        <a href="https://btech.id/id/news/the-importance-of-digital-security-for-the-fintech-industry/" target="_blank" class="hover:text-primary-600 underline">BTECH - The Importance of Digital Security (Jan 2025)</a>
+                                    </li>
                                 </ul>
                             </div>
                         </div>
                     `, 
                     video: "...", 
                     infographic: "infografis3.png", 
-                    quiz: [] 
+                    quiz: [
+                        { q: "Apa fungsi dari Enkripsi Data?", options: ["Menghapus data", "Mengubah data menjadi kode acak agar tidak terbaca pihak ilegal", "Menggandakan data", "Menyebarkan data"], a: 1 },
+                        { q: "Apa itu 2FA (Two-Factor Authentication)?", options: ["Verifikasi satu tahap", "Verifikasi dua tahap untuk keamanan tambahan", "Tanpa password", "Login otomatis"], a: 1 },
+                        { q: "Ancaman 'Phishing' adalah?", options: ["Memancing ikan", "Upaya penipuan untuk mencuri data pribadi/akun", "Virus komputer", "Kerusakan hardware"], a: 1 },
+                        { q: "Apa itu Ransomware?", options: ["Software gratis", "Serangan yang mengunci sistem dan meminta tebusan", "Antivirus", "Aplikasi belanja"], a: 1 },
+                        { q: "Mengapa kepatuhan regulasi penting bagi perusahaan Fintech?", options: ["Agar terlihat keren", "Memastikan data pelanggan dikelola aman & bertanggung jawab", "Supaya biaya mahal", "Tidak penting"], a: 1 },
+                        { q: "Teknologi apa yang digunakan untuk memantau transaksi mencurigakan secara real-time?", options: ["Kalkulator", "Kecerdasan Buatan (AI)", "Microsoft Word", "Email"], a: 1 },
+                        { q: "Apa dampak kebocoran data bagi pengguna?", options: ["Mendapat hadiah", "Potensi penipuan dan kerugian finansial", "Internet jadi cepat", "Tidak ada dampak"], a: 1 },
+                        { q: "Selain teknologi, apa yang penting untuk menjaga keamanan?", options: ["Keberuntungan", "Edukasi/kesadaran pengguna", "Koneksi internet lambat", "Aplikasi bajakan"], a: 1 },
+                        { q: "Siapa yang bertanggung jawab atas keamanan data?", options: ["Hanya pengguna", "Hanya perusahaan", "Perusahaan Fintech dan Pengguna (kerja sama)", "Pemerintah saja"], a: 2 },
+                        { q: "Data apa yang tergolong sensitif dalam Fintech?", options: ["Warna favorit", "Identitas pribadi, info rekening, PIN", "Nama hewan peliharaan", "Hobi"], a: 1 }
+                    ] 
                 } 
             },
             { 
@@ -540,123 +612,149 @@
                 content: { 
                     article: `
                         <div class="prose dark:prose-invert max-w-none">
-                            <h2 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 mb-6">Fintech Aman, Inovasi Lancar: Regulasi Indonesia yang Melindungi Konsumen</h2>
+                            <h2 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 mb-6">Fintech Aman, Inovasi Lancar</h2>
+                            <p class="text-xl font-medium text-gray-600 dark:text-gray-300 mb-8">Regulasi Indonesia yang Melindungi Konsumen di Era Keuangan Digital</p>
 
                             <!-- Intro -->
-                            <div class="bg-indigo-50 dark:bg-indigo-900/20 p-6 rounded-2xl mb-8 border border-indigo-100 dark:border-indigo-800">
-                                <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
-                                    Bayangkan jika layanan fintech boleh berjalan tanpa aturan: data pribadi bisa disalahgunakan, biaya layanan tidak transparan, bahkan penipuan bisa merajalela. Di sisi lain, regulasi yang terlalu ketat juga bisa membuat inovasi macet.
-                                </p>
-                                <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
-                                    Karena itu, Indonesia membutuhkan regulasi yang seimbang: mendorong inovasi, tapi tetap melindungi konsumen. Regulasi menjadi fondasi penting agar ekosistem fintech tumbuh sehat dan aman.
+                            <div class="bg-indigo-50 dark:bg-indigo-900/20 p-6 rounded-2xl mb-10 border border-indigo-100 dark:border-indigo-800 relative overflow-hidden">
+                                <div class="absolute top-0 right-0 p-4 opacity-10"><i data-lucide="scale" class="w-32 h-32 text-indigo-500 transform rotate-12"></i></div>
+                                <p class="text-gray-700 dark:text-gray-300 leading-relaxed relative z-10">
+                                    Bayangkan jika layanan fintech boleh berjalan tanpa aturan: data pribadi bisa disalahgunakan, biaya layanan tidak transparan, bahkan penipuan bisa merajalela. Di sisi lain, regulasi yang terlalu ketat juga bisa membuat inovasi macet. Karena itu, Indonesia membutuhkan <strong>regulasi yang seimbang</strong>: mendorong inovasi, tapi tetap melindungi konsumen.
                                 </p>
                             </div>
 
-                            <!-- Regulators -->
-                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Siapa yang Mengatur Fintech di Indonesia?</h3>
-                            <div class="grid md:grid-cols-2 gap-4 mb-8">
-                                <div class="bg-white dark:bg-slate-800 p-5 rounded-xl border border-gray-200 dark:border-slate-700 flex flex-col items-center text-center">
-                                    <div class="w-12 h-12 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center text-red-600 mb-3"><i data-lucide="building-2" class="w-6 h-6"></i></div>
-                                    <h4 class="font-bold text-gray-900 dark:text-white">Otoritas Jasa Keuangan (OJK)</h4>
-                                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">Mengawasi aktivitas jasa keuangan, inovasi keuangan digital, dan layanan seperti P2P lending.</p>
+                            <!-- Regulator -->
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Siapa yang Mengatur Fintech di Indonesia?</h3>
+                            <div class="grid md:grid-cols-2 gap-6 mb-10">
+                                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700">
+                                    <div class="w-12 h-12 bg-red-100 dark:bg-red-900/30 rounded-xl flex items-center justify-center mb-4 text-red-600 font-bold">OJK</div>
+                                    <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Otoritas Jasa Keuangan</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Mengatur dan mengawasi aktivitas jasa keuangan, termasuk inovasi keuangan digital dan P2P lending.</p>
                                 </div>
-                                <div class="bg-white dark:bg-slate-800 p-5 rounded-xl border border-gray-200 dark:border-slate-700 flex flex-col items-center text-center">
-                                    <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center text-blue-600 mb-3"><i data-lucide="landmark" class="w-6 h-6"></i></div>
-                                    <h4 class="font-bold text-gray-900 dark:text-white">Bank Indonesia (BI)</h4>
-                                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">Fokus pada aspek sistem pembayaran, uang elektronik, dan kelancaran transaksi.</p>
-                                </div>
-                            </div>
-
-                            <!-- Impact -->
-                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Regulasi Itu Menghambat atau Membantu?</h3>
-                            <p class="text-gray-600 dark:text-gray-300 mb-4">Regulasi fintech justru bisa menjadi “jalur aman” untuk inovasi.</p>
-                            <ul class="list-none space-y-2 mb-8">
-                                <li class="flex items-start gap-3">
-                                    <i data-lucide="check-circle" class="w-5 h-5 text-green-500 mt-0.5"></i>
-                                    <span class="text-gray-700 dark:text-gray-300">Menetapkan standar yang harus dipenuhi.</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <i data-lucide="check-circle" class="w-5 h-5 text-green-500 mt-0.5"></i>
-                                    <span class="text-gray-700 dark:text-gray-300">Panduan pengelolaan risiko.</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <i data-lucide="check-circle" class="w-5 h-5 text-green-500 mt-0.5"></i>
-                                    <span class="text-gray-700 dark:text-gray-300">Memberi kepastian hukum bagi konsumen.</span>
-                                </li>
-                            </ul>
-
-                            <!-- Key Regulation -->
-                            <div class="bg-amber-50 dark:bg-amber-900/20 p-6 rounded-2xl mb-8 border-l-4 border-amber-500">
-                                <h4 class="text-lg font-bold text-amber-800 dark:text-amber-400 mb-2">Contoh Regulasi Kunci: POJK Inovasi Keuangan Digital</h4>
-                                <p class="text-sm text-gray-700 dark:text-gray-300">
-                                    <strong>POJK No. 13/POJK.02/2018</strong> memberi kerangka agar inovasi fintech berjalan legal. Regulasi ini mendorong mekanisme <em>regulatory sandbox</em> (uji coba) sehingga inovasi bisa berkembang tanpa mengorbankan keamanan.
-                                </p>
-                            </div>
-
-                            <!-- Consumer Protection -->
-                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Perlindungan Konsumen: Fokus Utama</h3>
-                            <div class="grid md:grid-cols-2 gap-4 mb-8">
-                                <div class="flex gap-3 items-start">
-                                    <div class="w-8 h-8 bg-gray-100 dark:bg-slate-700 rounded-lg flex items-center justify-center text-gray-600 dark:text-gray-300 flex-shrink-0 font-bold">1</div>
-                                    <p class="text-gray-600 dark:text-gray-300 text-sm pt-1.5">Informasi layanan harus jelas dan tidak menyesatkan.</p>
-                                </div>
-                                <div class="flex gap-3 items-start">
-                                    <div class="w-8 h-8 bg-gray-100 dark:bg-slate-700 rounded-lg flex items-center justify-center text-gray-600 dark:text-gray-300 flex-shrink-0 font-bold">2</div>
-                                    <p class="text-gray-600 dark:text-gray-300 text-sm pt-1.5">Risiko, biaya, dan ketentuan harus transparan.</p>
-                                </div>
-                                <div class="flex gap-3 items-start">
-                                    <div class="w-8 h-8 bg-gray-100 dark:bg-slate-700 rounded-lg flex items-center justify-center text-gray-600 dark:text-gray-300 flex-shrink-0 font-bold">3</div>
-                                    <p class="text-gray-600 dark:text-gray-300 text-sm pt-1.5">Data pribadi konsumen wajib dilindungi.</p>
-                                </div>
-                                <div class="flex gap-3 items-start">
-                                    <div class="w-8 h-8 bg-gray-100 dark:bg-slate-700 rounded-lg flex items-center justify-center text-gray-600 dark:text-gray-300 flex-shrink-0 font-bold">4</div>
-                                    <p class="text-gray-600 dark:text-gray-300 text-sm pt-1.5">Ada mekanisme pengaduan & penyelesaian sengketa.</p>
+                                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700">
+                                    <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center mb-4 text-blue-600 font-bold">BI</div>
+                                    <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Bank Indonesia</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Fokus pada aspek sistem pembayaran, uang elektronik, dan kelancaran transaksi.</p>
                                 </div>
                             </div>
 
-                            <!-- Challenges -->
-                            <div class="mb-8">
-                                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">Tantangan Regulasi</h3>
-                                <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-300 marker:text-primary-500 list-disc list-inside">
-                                    <li>Teknologi berkembang sangat cepat → aturan harus adaptif</li>
-                                    <li>Perlindungan data pribadi → risiko kebocoran data masih tinggi</li>
-                                    <li>Pengawasan industri yang tumbuh pesat → butuh RegTech</li>
-                                    <li>Edukasi konsumen → literasi agar tidak mudah tertipu</li>
+                            <!-- Fungsi Regulasi -->
+                            <div class="bg-slate-50 dark:bg-slate-800 p-6 rounded-2xl mb-10 border border-slate-200 dark:border-slate-700">
+                                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+                                    <i data-lucide="help-circle" class="w-6 h-6 text-orange-500"></i> Regulasi: Menghambat atau Membantu?
+                                </h3>
+                                <p class="text-gray-600 dark:text-gray-300 mb-4">Regulasi justru menjadi "jalur aman" bagi inovasi. Manfaatnya:</p>
+                                <ul class="space-y-3">
+                                    <li class="flex gap-3">
+                                        <i data-lucide="check-circle-2" class="w-5 h-5 text-green-500 flex-shrink-0"></i>
+                                        <span class="text-sm text-gray-700 dark:text-gray-300"><strong>Standar Jelas:</strong> Perusahaan tahu standar kepatuhan dan manajemen risiko.</span>
+                                    </li>
+                                    <li class="flex gap-3">
+                                        <i data-lucide="check-circle-2" class="w-5 h-5 text-green-500 flex-shrink-0"></i>
+                                        <span class="text-sm text-gray-700 dark:text-gray-300"><strong>Kepastian Konsumen:</strong> Jaminan bahwa layanan memiliki mekanisme perlindungan.</span>
+                                    </li>
                                 </ul>
                             </div>
 
-                            <!-- Conclusion -->
-                            <div class="bg-gray-100 dark:bg-slate-700 p-6 rounded-2xl mb-8">
-                                <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Kesimpulan</h3>
-                                <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
-                                    Regulasi fintech di Indonesia berperan besar dalam menciptakan ekosistem yang inovatif, aman, dan melindungi konsumen. Dengan regulasi yang terus diperbarui dan pengawasan yang kuat, fintech dapat berkembang secara berkelanjutan.
+                            <!-- POJK Highlight -->
+                            <div class="bg-amber-50 dark:bg-amber-900/20 p-6 rounded-2xl mb-10 border-l-4 border-amber-500">
+                                <h4 class="font-bold text-amber-800 dark:text-amber-400 text-lg mb-2">Contoh Regulasi Kunci: POJK No. 13/POJK.02/2018</h4>
+                                <p class="text-sm text-gray-700 dark:text-gray-300">
+                                    Mengatur <strong>Inovasi Keuangan Digital</strong>. Memberikan kerangka "Regulatory Sandbox" (uji coba) agar inovasi bisa diuji dalam lingkungan terbatas sebelum diluncurkan massal, menyeimbangkan kemajuan teknologi dengan keamanan.
                                 </p>
                             </div>
 
-                            <!-- Sources -->
-                            <div class="mt-8 pt-4 border-t border-gray-200 dark:border-gray-700 text-xs text-gray-500 dark:text-gray-400">
-                                <p class="font-bold mb-2">Sumber Referensi:</p>
-                                <ul class="list-none space-y-1">
-                                    <li>• JIMPA. <a href="https://jim.stebisigm.ac.id/index.php/jimpa/article/download/320/189" target="_blank" class="text-primary-600 hover:underline">Regulasi Fintech di Indonesia</a></li>
-                                    <li>• OJK. <a href="https://ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Pages/Siaran-Pers-OJK-Fokus-Kebijakan-Perlindungan-Konsumen-Fintech.aspx" target="_blank" class="text-primary-600 hover:underline">OJK Fokus Kebijakan Perlindungan Konsumen</a></li>
-                                    <li>• LPS. <a href="https://lps.go.id/penguatan-regulasi-dan-pengawasan-demi-perlindungan-konsumen-fintech/" target="_blank" class="text-primary-600 hover:underline">Penguatan Regulasi dan Pengawasan</a></li>
+                            <!-- Perlindungan Konsumen -->
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Perlindungan Konsumen: Fokus Utama</h3>
+                            <div class="grid md:grid-cols-2 gap-4 mb-10">
+                                <div class="flex items-center gap-3 p-4 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700">
+                                    <div class="p-2 bg-blue-50 dark:bg-blue-900/30 rounded-lg text-blue-600"><i data-lucide="file-text" class="w-5 h-5"></i></div>
+                                    <span class="text-sm font-medium dark:text-white">Informasi Transparan</span>
+                                </div>
+                                <div class="flex items-center gap-3 p-4 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700">
+                                    <div class="p-2 bg-blue-50 dark:bg-blue-900/30 rounded-lg text-blue-600"><i data-lucide="alert-triangle" class="w-5 h-5"></i></div>
+                                    <span class="text-sm font-medium dark:text-white">Risiko & Biaya Jelas</span>
+                                </div>
+                                <div class="flex items-center gap-3 p-4 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700">
+                                    <div class="p-2 bg-blue-50 dark:bg-blue-900/30 rounded-lg text-blue-600"><i data-lucide="lock" class="w-5 h-5"></i></div>
+                                    <span class="text-sm font-medium dark:text-white">Perlindungan Data Pribadi</span>
+                                </div>
+                                <div class="flex items-center gap-3 p-4 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700">
+                                    <div class="p-2 bg-blue-50 dark:bg-blue-900/30 rounded-lg text-blue-600"><i data-lucide="message-square" class="w-5 h-5"></i></div>
+                                    <span class="text-sm font-medium dark:text-white">Layanan Pengaduan</span>
+                                </div>
+                            </div>
+
+                            <!-- Tantangan -->
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Tantangan Regulasi</h3>
+                            <ul class="space-y-4 mb-10">
+                                <li class="flex gap-4">
+                                    <div class="w-2 h-2 mt-2 bg-red-500 rounded-full flex-shrink-0"></div>
+                                    <p class="text-sm text-gray-600 dark:text-gray-300"><strong>Kecepatan Teknologi:</strong> Aturan harus sangat adaptif mengejar inovasi.</p>
+                                </li>
+                                <li class="flex gap-4">
+                                    <div class="w-2 h-2 mt-2 bg-red-500 rounded-full flex-shrink-0"></div>
+                                    <p class="text-sm text-gray-600 dark:text-gray-300"><strong>Kebocoran Data:</strong> Risiko siber yang masih tinggi.</p>
+                                </li>
+                                <li class="flex gap-4">
+                                    <div class="w-2 h-2 mt-2 bg-red-500 rounded-full flex-shrink-0"></div>
+                                    <p class="text-sm text-gray-600 dark:text-gray-300"><strong>Literasi Digital:</strong> Edukasi pengguna agar tidak mudah tertipu.</p>
+                                </li>
+                            </ul>
+
+                            <!-- Kesimpulan -->
+                            <div class="bg-gradient-to-r from-blue-900 to-indigo-900 text-white p-8 rounded-3xl mb-8 shadow-xl relative overflow-hidden">
+                                <div class="absolute right-0 bottom-0 w-32 h-32 bg-white/10 rounded-full blur-2xl translate-y-1/2 translate-x-1/2"></div>
+                                <h3 class="font-bold text-xl mb-3 relative z-10">Kesimpulan</h3>
+                                <p class="text-blue-100 text-sm leading-relaxed relative z-10">
+                                    Regulasi fintech di Indonesia berperan besar dalam menciptakan ekosistem yang <strong>inovatif, aman, dan melindungi konsumen</strong>. Dengan regulasi yang terus diperbarui dan pengawasan yang kuat, fintech dapat berkembang secara berkelanjutan.
+                                </p>
+                            </div>
+
+                            <!-- Sumber -->
+                            <div class="border-t dark:border-slate-700 pt-6">
+                                <p class="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Sumber Referensi:</p>
+                                <ul class="space-y-2 text-xs text-gray-500 dark:text-gray-400">
+                                    <li class="flex gap-2">
+                                        <i data-lucide="link" class="w-3 h-3 flex-shrink-0 mt-0.5"></i>
+                                        <a href="https://jim.stebisigm.ac.id/index.php/jimpa/article/download/320/189" target="_blank" class="hover:text-primary-600 underline">JIMPA - Regulasi Fintech di Indonesia (2024)</a>
+                                    </li>
+                                    <li class="flex gap-2">
+                                        <i data-lucide="link" class="w-3 h-3 flex-shrink-0 mt-0.5"></i>
+                                        <a href="https://ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Pages/Siaran-Pers-OJK-Fokus-Kebijakan-Perlindungan-Konsumen-Fintech.aspx" target="_blank" class="hover:text-primary-600 underline">OJK - Kebijakan Perlindungan Konsumen Fintech</a>
+                                    </li>
+                                    <li class="flex gap-2">
+                                        <i data-lucide="link" class="w-3 h-3 flex-shrink-0 mt-0.5"></i>
+                                        <a href="https://lps.go.id/penguatan-regulasi-dan-pengawasan-demi-perlindungan-konsumen-fintech/" target="_blank" class="hover:text-primary-600 underline">LPS - Penguatan Regulasi & Pengawasan</a>
+                                    </li>
                                 </ul>
                             </div>
                         </div>
                     `, 
                     video: "...", 
                     infographic: "infografis4.png", 
-                    quiz: [] 
+                    quiz: [
+                        { q: "Institusi yang mengawasi jasa keuangan termasuk P2P Lending adalah?", options: ["Kemenkes", "OJK (Otoritas Jasa Keuangan)", "Polri", "Dinas Pendidikan"], a: 1 },
+                        { q: "Bank Indonesia (BI) fokus mengatur pada aspek apa?", options: ["Investasi bodong", "Sistem pembayaran dan uang elektronik", "Kredit motor", "Ekspor impor"], a: 1 },
+                        { q: "Apa tujuan adanya regulasi Fintech?", options: ["Menghambat inovasi", "Melindungi konsumen dan menjaga stabilitas", "Mencari keuntungan", "Menutup perusahaan"], a: 1 },
+                        { q: "POJK No. 13/POJK.02/2018 mengatur tentang?", options: ["Inovasi Keuangan Digital", "Lalulintas", "Perbankan Konvensional", "Pasar Tradisional"], a: 0 },
+                        { q: "Apa itu 'Regulatory Sandbox'?", options: ["Kotak pasir mainan", "Mekanisme uji coba terbatas untuk inovasi baru", "Sanksi berat", "Aplikasi game"], a: 1 },
+                        { q: "Prinsip perlindungan konsumen yang utama adalah?", options: ["Tertutup", "Transparansi (Keterbukaan)", "Mahal", "Rumit"], a: 1 },
+                        { q: "Apa tantangan regulasi Fintech saat ini?", options: ["Teknologi lambat", "Teknologi berkembang sangat cepat", "Tidak ada pengguna", "Semua aman"], a: 1 },
+                        { q: "Apa itu RegTech?", options: ["Regular Technology", "Regulatory Technology (Teknologi Pengawasan)", "Region Tech", "Register Tech"], a: 1 },
+                        { q: "Mengapa transparansi penting bagi konsumen?", options: ["Supaya bingung", "Agar bisa mengambil keputusan dengan sadar/bijak", "Tidak penting", "Supaya takut"], a: 1 },
+                        { q: "Regulasi yang seimbang bertujuan untuk?", options: ["Mematikan inovasi", "Mendorong inovasi sekaligus melindungi konsumen", "Membiarkan penipuan", "Mempersulit pengguna"], a: 1 }
+                    ] 
                 } 
             }
         ];
 
-        // Data Kelas Pro (Database)
+        // Data Kelas Pro (Database) - Updated
         const proClassesDatabase = [
             { id: 'pro1', title: 'Mengenal Fintech : Inovasi, Risiko, dan Perlindungan Digital', speaker: 'Haikal Hakiky S. Bns', price: 1500000, image: 'seminar1.png', level: 'Advanced', rating: 4.9, link: 'https://zoom.us/j/finlite-saham-masterclass' },
-            { id: 'pro2', title: 'Ragam Fintech', speaker: 'Johara S. Bns', price: 999000, image: 'seminar2.png', level: 'Intermediate', rating: 4.7, link: 'https://zoom.us/j/finlite-crypto-trading' },
-            { id: 'pro3', title: 'Aman Bertransaksi Di dunia Digital', speaker: 'Aisha Novira S. Bns', price: 750000, image: 'seminar3.png', level: 'Beginner', rating: 4.8, link: 'https://meet.google.com/finlite-family-plan' },
-            { id: 'pro4', title: 'Regulasi Fintech', speaker: 'Olla Giare S. Bns', price: 1200000, image: 'seminar4.png', level: 'Intermediate', rating: 4.6, link: 'https://zoom.us/j/finlite-properti-101' }
+            { id: 'pro2', title: 'Ragam Fintech', speaker: 'Johara S. Bns', price: 999000, image: 'seminar4.png', level: 'Intermediate', rating: 4.7, link: 'https://zoom.us/j/finlite-crypto-trading' },
+            { id: 'pro3', title: 'Aman Bertransaksi Di dunia Digital', speaker: 'Aisha Novira S. Bns', price: 750000, image: 'seminar2.png', level: 'Beginner', rating: 4.8, link: 'https://meet.google.com/finlite-family-plan' },
+            { id: 'pro4', title: 'Regulasi Fintech', speaker: 'Olla Giare S. Bns', price: 1200000, image: 'seminar3.png', level: 'Intermediate', rating: 4.6, link: 'https://zoom.us/j/finlite-properti-101' }
         ];
 
         // Data Produk Digital
@@ -1051,7 +1149,8 @@
                     <div class="grid md:grid-cols-2 gap-12 mb-24 items-center">
                         <div class="relative">
                             <div class="absolute inset-0 bg-primary-600 rounded-3xl rotate-6 opacity-10"></div>
-                            <img src="https://placehold.co/600x400/3b82f6/ffffff?text=Visi+Finlite" alt="Visi Kami" class="relative rounded-3xl shadow-2xl w-full object-cover">
+                            <!-- Updated Image Text -->
+                            <img src="https://placehold.co/600x400/3b82f6/ffffff?text=Finlite+Academy" alt="Visi Kami" class="relative rounded-3xl shadow-2xl w-full object-cover">
                         </div>
                         <div class="space-y-8">
                             <div>
@@ -1063,57 +1162,6 @@
                                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-xs font-bold mb-3">MISI KAMI</div>
                                 <h3 class="text-3xl font-bold text-gray-900 dark:text-white mb-3">Edukasi yang Menguatkan</h3>
                                 <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Menyediakan platform edukasi yang inklusif, interaktif, dan berbasis data yang menghubungkan pelajar dengan pakar industri, serta menyediakan alat praktis untuk perencanaan keuangan nyata.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Team Section -->
-                    <div class="mb-24">
-                        <h2 class="text-3xl font-bold text-center text-gray-900 dark:text-white mb-12">Di Balik Layar Finlite</h2>
-                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                            <!-- Member 1 -->
-                            <div class="group relative bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 text-center">
-                                <div class="h-64 bg-gray-100 dark:bg-slate-700 overflow-hidden">
-                                    <img src="https://placehold.co/400x400/1e40af/ffffff?text=CEO" class="w-full h-full object-cover transition duration-500 group-hover:scale-110 grayscale group-hover:grayscale-0">
-                                </div>
-                                <div class="p-6">
-                                    <h4 class="text-lg font-bold text-gray-900 dark:text-white">Haykal Hakiki S.Bns</h4>
-                                    <p class="text-primary-600 font-medium mb-2 text-sm">Chief Executive Officer</p>
-                                    <p class="text-gray-500 dark:text-gray-400 text-xs">Visioner di balik revolusi literasi keuangan Indonesia.</p>
-                                </div>
-                            </div>
-                            <!-- Member 2 -->
-                            <div class="group relative bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 text-center">
-                                <div class="h-64 bg-gray-100 dark:bg-slate-700 overflow-hidden">
-                                    <img src="https://placehold.co/400x400/7c3aed/ffffff?text=CTO" class="w-full h-full object-cover transition duration-500 group-hover:scale-110 grayscale group-hover:grayscale-0">
-                                </div>
-                                <div class="p-6">
-                                    <h4 class="text-lg font-bold text-gray-900 dark:text-white">Aisha Novira S.Bns</h4>
-                                    <p class="text-primary-600 font-medium mb-2 text-sm">Chief Technology Officer</p>
-                                    <p class="text-gray-500 dark:text-gray-400 text-xs">Arsitek sistem yang memastikan keamanan data pengguna.</p>
-                                </div>
-                            </div>
-                            <!-- Member 3 -->
-                            <div class="group relative bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 text-center">
-                                <div class="h-64 bg-gray-100 dark:bg-slate-700 overflow-hidden">
-                                    <img src="https://placehold.co/400x400/059669/ffffff?text=CPO" class="w-full h-full object-cover transition duration-500 group-hover:scale-110 grayscale group-hover:grayscale-0">
-                                </div>
-                                <div class="p-6">
-                                    <h4 class="text-lg font-bold text-gray-900 dark:text-white">Olla Giare S.Bns</h4>
-                                    <p class="text-primary-600 font-medium mb-2 text-sm">Chief Product Officer</p>
-                                    <p class="text-gray-500 dark:text-gray-400 text-xs">Merancang kurikulum dan pengalaman belajar yang efektif.</p>
-                                </div>
-                            </div>
-                            <!-- Member 4 -->
-                            <div class="group relative bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 text-center">
-                                <div class="h-64 bg-gray-100 dark:bg-slate-700 overflow-hidden">
-                                    <img src="https://placehold.co/400x400/d97706/ffffff?text=CFO" class="w-full h-full object-cover transition duration-500 group-hover:scale-110 grayscale group-hover:grayscale-0">
-                                </div>
-                                <div class="p-6">
-                                    <h4 class="text-lg font-bold text-gray-900 dark:text-white">Johara S.Bns</h4>
-                                    <p class="text-primary-600 font-medium mb-2 text-sm">Chief Financial Officer</p>
-                                    <p class="text-gray-500 dark:text-gray-400 text-xs">Ahli strategi keuangan untuk pertumbuhan berkelanjutan.</p>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -1184,9 +1232,9 @@
             } else if (currentParams.tab === 'quiz') {
                 // Simple Quiz Logic
                 contentHtml = `
-                    <div class="space-y-6">
+                    <div id="quiz-container" class="space-y-6">
                         ${module.content.quiz.length > 0 ? module.content.quiz.map((q, idx) => `
-                            <div class="bg-white dark:bg-slate-700 p-6 rounded-2xl border border-gray-100 dark:border-slate-600">
+                            <div class="quiz-question-container bg-white dark:bg-slate-700 p-6 rounded-2xl border border-gray-100 dark:border-slate-600">
                                 <p class="font-bold text-lg mb-4 dark:text-white">${idx + 1}. ${q.q}</p>
                                 <div class="space-y-2">
                                     ${q.options.map((opt, oIdx) => `
@@ -1197,6 +1245,11 @@
                                 </div>
                             </div>
                         `).join('') : '<p class="text-center text-gray-500">Kuis belum tersedia untuk modul ini.</p>'}
+                    </div>
+                    <div id="quiz-finish-btn" class="hidden mt-8 text-center animate-fade-in">
+                        <button onclick="finishQuiz()" class="bg-accent-DEFAULT hover:bg-accent-dark text-slate-900 font-bold py-3 px-8 rounded-xl transition shadow-lg transform hover:-translate-y-1 flex items-center gap-2 mx-auto">
+                           <i data-lucide="check-circle" class="w-5 h-5"></i> Selesaikan Kuis & Ambil Koin
+                        </button>
                     </div>
                 `;
             }
@@ -1233,55 +1286,148 @@
             `; 
         }
 
+        // Updated checkAnswer function to NOT award coins immediately
         function checkAnswer(btn, isCorrect) {
-            // Reset parent buttons
-            const parent = btn.parentElement;
-            const buttons = parent.querySelectorAll('button');
+            const parent = btn.parentElement.parentElement; // Get the quiz-question-container
+            const buttons = btn.parentElement.querySelectorAll('button');
+            
+            // Mark question as answered
+            parent.classList.add('answered');
+
+            // Disable all buttons for this question
             buttons.forEach(b => {
-                b.classList.remove('bg-green-100', 'border-green-500', 'text-green-800', 'bg-red-100', 'border-red-500', 'text-red-800');
                 b.disabled = true;
+                b.classList.add('opacity-50', 'cursor-not-allowed');
+                if (b === btn) {
+                    // Styling for selected button
+                    if (isCorrect) {
+                        b.classList.add('bg-green-100', 'border-green-500', 'text-green-800', 'dark:bg-green-900/30', 'dark:text-green-300');
+                    } else {
+                        b.classList.add('bg-red-100', 'border-red-500', 'text-red-800', 'dark:bg-red-900/30', 'dark:text-red-300');
+                    }
+                } else {
+                    b.classList.remove('hover:bg-gray-50', 'dark:hover:bg-slate-600');
+                }
             });
 
-            if (isCorrect) {
-                btn.classList.add('bg-green-100', 'border-green-500', 'text-green-800');
-                // Optional: Add coins logic here
-                showToast('Jawaban Benar! 🎉', 'success');
-            } else {
-                btn.classList.add('bg-red-100', 'border-red-500', 'text-red-800');
-                showToast('Jawaban Salah, coba lagi nanti.', 'error');
+            // Check if all questions are answered
+            const totalQuestions = document.querySelectorAll('.quiz-question-container').length;
+            const answeredQuestions = document.querySelectorAll('.quiz-question-container.answered').length;
+
+            if (answeredQuestions === totalQuestions) {
+                document.getElementById('quiz-finish-btn').classList.remove('hidden');
+                // Scroll to button smoothly
+                setTimeout(() => {
+                    document.getElementById('quiz-finish-btn').scrollIntoView({ behavior: 'smooth' });
+                }, 300);
             }
+        }
+
+        function finishQuiz() {
+            // Calculate score
+            const correctAnswers = document.querySelectorAll('button.bg-green-100').length;
+            const totalQuestions = document.querySelectorAll('.quiz-question-container').length;
+            const rewardPerQuestion = 10;
+            const totalCoins = correctAnswers * rewardPerQuestion;
+
+            // Update State
+            appState.user.coins += totalCoins;
+            
+            // Mark module as completed if score is > 50% (Optional logic, but good for UX)
+            // if (correctAnswers > totalQuestions / 2) { ... }
+            
+            saveState();
+
+            // Update UI Coins
+            const coinDisplay = document.querySelector('nav .text-accent-dark');
+            if (coinDisplay) coinDisplay.innerText = appState.user.coins;
+
+            // Show Result Modal (Reusing Success Modal)
+            const modalContent = document.getElementById('success-modal-content');
+            modalContent.innerHTML = `
+                <div class="w-20 h-20 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center mx-auto mb-4 animate-bounce-subtle shadow-sm">
+                    <i data-lucide="trophy" class="w-10 h-10"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Kuis Selesai!</h3>
+                <p class="text-gray-500 dark:text-gray-400 mb-6 text-sm">Kamu menjawab benar <strong>${correctAnswers}</strong> dari <strong>${totalQuestions}</strong> soal.</p>
+                
+                <div class="bg-gradient-to-r from-yellow-400 to-orange-500 p-6 rounded-2xl mb-6 text-white shadow-lg transform scale-105">
+                    <p class="text-xs uppercase tracking-wide opacity-90 font-bold mb-1">Total Koin Didapat</p>
+                    <div class="flex items-center justify-center gap-2">
+                        <i data-lucide="gem" class="w-8 h-8"></i>
+                        <span class="text-4xl font-extrabold">+${totalCoins}</span>
+                    </div>
+                </div>
+
+                <button onclick="closeModal('success-modal'); navigateTo('modules')" class="w-full bg-gray-100 dark:bg-slate-700 text-gray-700 dark:text-white font-bold py-3 rounded-xl hover:bg-gray-200 dark:hover:bg-slate-600 transition">
+                    Kembali ke Modul
+                </button>
+            `;
+            openModal('success-modal');
+            lucide.createIcons();
+            
+            // Celebration confetti effect (Simple toast for now)
+            showToast(`Selamat! +${totalCoins} Koin ditambahkan`, 'success');
         }
 
         function changeTab(id) { currentParams.tab = id; renderApp(); }
         
         function LoginView() {
             return `
-                <div class="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-slate-900 px-4 animate-fade-in">
-                    <div class="max-w-md w-full bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-xl">
+                <div class="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-slate-900 px-4 animate-fade-in relative overflow-hidden">
+                    <!-- Background Decoration -->
+                    <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
+                        <div class="absolute -top-24 -right-24 w-96 h-96 bg-primary-500/10 rounded-full blur-3xl"></div>
+                        <div class="absolute bottom-0 left-0 w-64 h-64 bg-accent-DEFAULT/10 rounded-full blur-3xl"></div>
+                    </div>
+
+                    <div class="max-w-md w-full bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-2xl relative z-10 border border-gray-100 dark:border-slate-700">
                         <div class="text-center mb-8">
-                             <div class="bg-primary-100 p-3 rounded-2xl inline-block mb-4"><i data-lucide="graduation-cap" class="w-8 h-8 text-primary-600"></i></div>
-                             <h1 class="text-2xl font-bold dark:text-white">Selamat Datang</h1>
-                             <p class="text-gray-500 text-sm mt-2">Masuk untuk memulai perjalanan finansialmu.</p>
+                             <div class="w-20 h-20 bg-gradient-to-br from-primary-500 to-primary-700 rounded-2xl mx-auto flex items-center justify-center shadow-lg mb-6 transform rotate-3">
+                                <i data-lucide="graduation-cap" class="w-10 h-10 text-white"></i>
+                             </div>
+                             <h1 class="text-3xl font-extrabold text-gray-900 dark:text-white mb-2">Finlite Academy</h1>
+                             <p class="text-gray-500 dark:text-gray-400 text-sm">Mulai perjalanan kebebasan finansialmu hari ini.</p>
                         </div>
-                        <form onsubmit="handleLogin(event)" class="space-y-4">
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nama Lengkap</label>
-                                <input type="text" id="login-name" required placeholder="Nama Anda" class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:bg-slate-700 dark:border-slate-600 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none transition">
+                        
+                        <form onsubmit="handleLogin(event)" class="space-y-5">
+                            <div class="space-y-1">
+                                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wide ml-1">Nama Lengkap</label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i data-lucide="user" class="w-5 h-5 text-gray-400"></i>
+                                    </div>
+                                    <input type="text" id="login-name" required placeholder="Masukkan nama Anda" class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-300 dark:bg-slate-700 dark:border-slate-600 dark:text-white focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition">
+                                </div>
                             </div>
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Alamat Email</label>
-                                <input type="email" id="login-email" required placeholder="email@contoh.com" class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:bg-slate-700 dark:border-slate-600 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none transition">
+                            
+                            <div class="space-y-1">
+                                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wide ml-1">Alamat Email</label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i data-lucide="mail" class="w-5 h-5 text-gray-400"></i>
+                                    </div>
+                                    <input type="email" id="login-email" required placeholder="email@contoh.com" class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-300 dark:bg-slate-700 dark:border-slate-600 dark:text-white focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition">
+                                </div>
                             </div>
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Kata Sandi</label>
-                                <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:bg-slate-700 dark:border-slate-600 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none transition">
+                            
+                            <div class="space-y-1">
+                                <label class="block text-xs font-bold text-gray-500 uppercase tracking-wide ml-1">Kata Sandi</label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i data-lucide="lock" class="w-5 h-5 text-gray-400"></i>
+                                    </div>
+                                    <input type="password" id="login-password" required placeholder="••••••••" class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-300 dark:bg-slate-700 dark:border-slate-600 dark:text-white focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition">
+                                </div>
                             </div>
-                            <button type="submit" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-bold py-3 rounded-xl transition shadow-lg mt-6">
-                                Masuk Sekarang
+
+                            <button type="submit" class="w-full bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800 text-white font-bold py-3.5 rounded-xl transition shadow-lg shadow-primary-500/30 flex items-center justify-center gap-2 group">
+                                Masuk Sekarang <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
                             </button>
                         </form>
-                        <p class="text-center text-xs text-gray-400 mt-6">
-                            Dengan masuk, Anda menyetujui Syarat & Ketentuan kami.
+                        
+                        <p class="text-center text-xs text-gray-400 mt-8">
+                            Dengan mendaftar, Anda menyetujui <a href="#" class="underline hover:text-primary-600">Syarat & Ketentuan</a> kami.
                         </p>
                     </div>
                 </div>
