@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finlite Academy - Platform Literasi Keuangan Modern</title>
+    
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff', 100: '#dbeafe', 200: '#bfdbfe', 300: '#93c5fd',
+                            400: '#60a5fa', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8',
+                            800: '#1e40af', 900: '#1e3a8a', 950: '#172554',
+                        },
+                        accent: {
+                            light: '#fde047',
+                            DEFAULT: '#facc15',
+                            dark: '#eab308',
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.3s ease-out',
+                        'slide-up': 'slideUp 0.4s ease-out',
+                        'bounce-subtle': 'bounceSubtle 2s infinite',
+                    },
+                    keyframes: {
+                        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+                        slideUp: { '0%': { transform: 'translateY(20px)', opacity: '0' }, '100%': { transform: 'translateY(0)', opacity: '1' } },
+                        bounceSubtle: { '0%, 100%': { transform: 'translateY(-5%)' }, '50%': { transform: 'translateY(0)' } }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.9);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .modal { transition: opacity 0.3s ease, visibility 0.3s ease; }
+        .modal.invisible { pointer-events: none; }
+        
+        /* Mobile Menu Animation */
+        #mobile-menu { transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out; max-height: 0; opacity: 0; overflow: hidden; }
+        #mobile-menu.open { max-height: 400px; opacity: 1; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-slate-900 dark:text-gray-100 transition-colors duration-300">
+
+    <!-- App Container -->
+    <div id="app" class="min-h-screen flex flex-col"></div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed top-20 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Modals -->
+    <div id="modals-container">
+        <!-- Generic Alert Modal -->
+        <div id="alert-modal" class="modal fixed inset-0 z-50 flex items-center justify-center p-4 invisible opacity-0 bg-black/60 backdrop-blur-sm" onclick="closeModal('alert-modal')">
+            <div id="alert-modal-content" class="bg-white dark:bg-slate-800 w-full max-w-sm rounded-2xl shadow-2xl p-6 text-center transform transition-all scale-95" onclick="event.stopPropagation()"></div>
+        </div>
+
+        <!-- Add Testimonial Modal -->
+        <div id="testimonial-modal" class="modal fixed inset-0 z-50 flex items-center justify-center p-4 invisible opacity-0 bg-black/60 backdrop-blur-sm" onclick="closeModal('testimonial-modal')">
+            <div class="bg-white dark:bg-slate-800 w-full max-w-md rounded-2xl shadow-2xl p-6 transform transition-all scale-95" onclick="event.stopPropagation()">
+                <div class="flex justify-between items-center mb-4 border-b border-gray-100 dark:border-slate-700 pb-2">
+                    <h3 class="text-xl font-bold dark:text-white">Tulis Pengalamanmu</h3>
+                    <button onclick="closeModal('testimonial-modal')" class="text-gray-400 hover:text-gray-600 dark:hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+                </div>
+                <form onsubmit="handleAddTestimonial(event)">
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nama Lengkap</label>
+                        <input type="text" id="t-name" required class="w-full px-4 py-2 rounded-xl border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Pekerjaan/Status</label>
+                        <input type="text" id="t-role" required placeholder="Contoh: Mahasiswa, Karyawan" class="w-full px-4 py-2 rounded-xl border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Rating</label>
+                        <select id="t-rating" class="w-full px-4 py-2 rounded-xl border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none">
+                            <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
+                            <option value="4">⭐⭐⭐⭐ (4/5)</option>
+                            <option value="3">⭐⭐⭐ (3/5)</option>
+                        </select>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Ulasan Anda</label>
+                        <textarea id="t-text" required rows="3" class="w-full px-4 py-2 rounded-xl border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none" placeholder="Ceritakan pengalaman belajar di Finlite..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-accent-DEFAULT hover:bg-accent-dark text-slate-900 font-bold py-3 rounded-xl transition shadow-lg">Kirim Ulasan</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Payment Modal -->
+        <div id="payment-modal" class="modal fixed inset-0 z-50 flex items-center justify-center p-4 invisible opacity-0 bg-black/60 backdrop-blur-sm" onclick="closeModal('payment-modal')">
+            <div id="payment-modal-content" class="bg-white dark:bg-slate-800 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden transform transition-all scale-95" onclick="event.stopPropagation()">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+
+        <!-- Success Modal -->
+        <div id="success-modal" class="modal fixed inset-0 z-50 flex items-center justify-center p-4 invisible opacity-0 bg-black/60 backdrop-blur-sm" onclick="closeModal('success-modal')">
+            <div id="success-modal-content" class="bg-white dark:bg-slate-800 w-full max-w-md rounded-2xl shadow-2xl p-6 text-center transform transition-all scale-95" onclick="event.stopPropagation()">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. DATA & STATE MANAGEMENT ---
+        const STORAGE_KEY = 'finlite_academy_release_v2'; 
+
+        // Data Modul
+        const modulesDatabase = [
+            { 
+                id: 'm1', 
+                title: 'Dasar Fintech', 
+                desc: 'Memahami fondasi teknologi finansial.', 
+                icon: 'wallet', 
+                completed: false, 
+                content: { 
+                    article: `
+                        <div class="prose dark:prose-invert max-w-none">
+                            <h2 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-purple-600 mb-6">Mengenal Financial Technology (Fintech): Inovasi Digital di Dunia Keuangan</h2>
+
+                            <!-- Section: Intro -->
+                            <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-2xl mb-8 border border-blue-100 dark:border-blue-800">
+                                <h3 class="text-xl font-bold text-blue-800 dark:text-blue-300 mb-3 flex items-center gap-2">
+                                    <i data-lucide="info" class="w-5 h-5"></i> Apa Itu Fintech?
+                                </h3>
+                                <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+                                    Financial Technology atau Fintech merupakan hasil perpaduan antara jasa keuangan dan teknologi digital yang bertujuan untuk mempermudah, mempercepat, serta meningkatkan efisiensi layanan keuangan. Kehadiran fintech telah mengubah model bisnis keuangan yang sebelumnya bersifat konvensional—seperti transaksi tatap muka dan uang tunai—menjadi layanan digital yang dapat diakses kapan saja dan di mana saja.
+                                </p>
+                                <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+                                    Saat ini, aktivitas seperti pembayaran, transfer dana, menabung, hingga investasi dapat dilakukan dalam hitungan detik melalui smartphone. Inovasi ini menjadikan fintech bagian vital masyarakat modern.
+                                </p>
+                            </div>
+
+                            <!-- Section: Mengapa Berkembang -->
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Mengapa Fintech Bisa Berkembang?</h3>
+                            <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
+                                Perkembangan fintech tak lepas dari gaya hidup masyarakat yang bergantung pada teknologi informasi. Kebutuhan akan solusi cepat, praktis, dan efisien mendorong inovasi ini. Fintech menjawab masalah seperti keterbatasan waktu ke bank, jarak geografis, hingga kualitas layanan, membuat transaksi lebih mudah, ekonomis, dan efektif tanpa mengurangi keamanan.
+                            </p>
+
+                            <!-- Section: Perkembangan di Indonesia -->
+                            <div class="flex flex-col md:flex-row gap-6 mb-8 items-center">
+                                <div class="flex-1">
+                                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3">Perkembangan di Indonesia</h3>
+                                    <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
+                                        Fintech di Indonesia mulai tumbuh sejak pertengahan 2000-an dan melesat setelah berdirinya <strong>Asosiasi Fintech Indonesia (AFTECH)</strong> pada 2015. Kepercayaan masyarakat pun terus meningkat.
+                                    </p>
+                                    <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                                        OJK mencatat ratusan perusahaan fintech terdaftar. Pada 2017, fintech syariah juga mulai berkembang, memperluas jangkauan layanan keuangan digital berbasis prinsip Islam.
+                                    </p>
+                                </div>
+                                <div class="w-full md:w-1/3 bg-gray-100 dark:bg-slate-700 p-4 rounded-xl text-center">
+                                    <i data-lucide="trending-up" class="w-16 h-16 text-primary-500 mx-auto mb-2"></i>
+                                    <p class="text-sm font-bold text-gray-500 dark:text-gray-400">Pertumbuhan Pesat</p>
+                                    <p class="text-xs text-gray-400">Sejak 2015</p>
+                                </div>
+                            </div>
+
+                            <!-- Section: Dasar Hukum -->
+                            <div class="bg-amber-50 dark:bg-amber-900/20 p-6 rounded-2xl mb-8 border border-amber-100 dark:border-amber-800">
+                                <h3 class="text-xl font-bold text-amber-800 dark:text-amber-400 mb-4 flex items-center gap-2">
+                                    <i data-lucide="scale" class="w-5 h-5"></i> Dasar Hukum Fintech di Indonesia
+                                </h3>
+                                <p class="text-gray-700 dark:text-gray-300 mb-4 text-sm">Regulasi Bank Indonesia untuk memastikan aktivitas aman dan tertib:</p>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start gap-3 bg-white dark:bg-slate-800 p-3 rounded-lg shadow-sm">
+                                        <div class="min-w-[4px] h-full bg-amber-400 rounded-full"></div>
+                                        <span class="text-sm text-gray-700 dark:text-gray-200"><strong>PBI No. 18/40/PBI/2016</strong> tentang Penyelenggaraan Pemrosesan Transaksi Pembayaran</span>
+                                    </li>
+                                    <li class="flex items-start gap-3 bg-white dark:bg-slate-800 p-3 rounded-lg shadow-sm">
+                                        <div class="min-w-[4px] h-full bg-amber-400 rounded-full"></div>
+                                        <span class="text-sm text-gray-700 dark:text-gray-200"><strong>PBI No. 18/17/PBI/2016</strong> tentang Uang Elektronik</span>
+                                    </li>
+                                    <li class="flex items-start gap-3 bg-white dark:bg-slate-800 p-3 rounded-lg shadow-sm">
+                                        <div class="min-w-[4px] h-full bg-amber-400 rounded-full"></div>
+                                        <span class="text-sm text-gray-700 dark:text-gray-200"><strong>SE BI No. 18/22/DKSP</strong> tentang Penyelenggaraan Layanan Keuangan Digital</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Section: Manfaat (Grid Layout) -->
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-6 text-center">Manfaat Fintech</h3>
+                            <div class="grid md:grid-cols-3 gap-6 mb-10">
+                                <!-- Card 1 -->
+                                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-md border-t-4 border-blue-500 hover:-translate-y-1 transition duration-300">
+                                    <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mb-4 text-blue-600"><i data-lucide="user" class="w-5 h-5"></i></div>
+                                    <h4 class="font-bold text-lg mb-3 dark:text-white">Bagi Konsumen</h4>
+                                    <ul class="text-sm text-gray-600 dark:text-gray-300 space-y-2 list-disc list-inside">
+                                        <li>Akses lebih mudah & cepat</li>
+                                        <li>Produk beragam</li>
+                                        <li>Biaya transaksi terjangkau</li>
+                                    </ul>
+                                </div>
+                                <!-- Card 2 -->
+                                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-md border-t-4 border-green-500 hover:-translate-y-1 transition duration-300">
+                                    <div class="w-10 h-10 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mb-4 text-green-600"><i data-lucide="briefcase" class="w-5 h-5"></i></div>
+                                    <h4 class="font-bold text-lg mb-3 dark:text-white">Bagi Pelaku Usaha</h4>
+                                    <ul class="text-sm text-gray-600 dark:text-gray-300 space-y-2 list-disc list-inside">
+                                        <li>Rantai transaksi sederhana</li>
+                                        <li>Tekan biaya operasional</li>
+                                        <li>Efisiensi pengelolaan uang</li>
+                                    </ul>
+                                </div>
+                                <!-- Card 3 -->
+                                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-md border-t-4 border-purple-500 hover:-translate-y-1 transition duration-300">
+                                    <div class="w-10 h-10 bg-purple-100 dark:bg-purple-900/30 rounded-full flex items-center justify-center mb-4 text-purple-600"><i data-lucide="flag" class="w-5 h-5"></i></div>
+                                    <h4 class="font-bold text-lg mb-3 dark:text-white">Bagi Negara</h4>
+                                    <ul class="text-sm text-gray-600 dark:text-gray-300 space-y-2 list-disc list-inside">
+                                        <li>Dorong inklusi keuangan</li>
+                                        <li>Percepat perputaran uang</li>
+                                        <li>Dukung strategi SNKI</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Section: Peran Fintech & BI -->
+                            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">Peran dalam Sistem Pembayaran</h3>
+                                    <ul class="space-y-2">
+                                        <li class="flex gap-2 items-start text-gray-600 dark:text-gray-300 text-sm"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500 mt-0.5"></i> Platform pembayaran digital</li>
+                                        <li class="flex gap-2 items-start text-gray-600 dark:text-gray-300 text-sm"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500 mt-0.5"></i> Dukung settlement & kliring</li>
+                                        <li class="flex gap-2 items-start text-gray-600 dark:text-gray-300 text-sm"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500 mt-0.5"></i> Pengelolaan investasi efisien</li>
+                                        <li class="flex gap-2 items-start text-gray-600 dark:text-gray-300 text-sm"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500 mt-0.5"></i> Kurangi risiko konvensional</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">Peran Bank Indonesia</h3>
+                                    <ul class="space-y-2">
+                                        <li class="flex gap-2 items-start text-gray-600 dark:text-gray-300 text-sm"><i data-lucide="shield-check" class="w-4 h-4 text-blue-500 mt-0.5"></i> Fasilitator ekosistem digital</li>
+                                        <li class="flex gap-2 items-start text-gray-600 dark:text-gray-300 text-sm"><i data-lucide="shield-check" class="w-4 h-4 text-blue-500 mt-0.5"></i> Pantau penyelenggara fintech</li>
+                                        <li class="flex gap-2 items-start text-gray-600 dark:text-gray-300 text-sm"><i data-lucide="shield-check" class="w-4 h-4 text-blue-500 mt-0.5"></i> Lindungi data konsumen</li>
+                                        <li class="flex gap-2 items-start text-gray-600 dark:text-gray-300 text-sm"><i data-lucide="shield-check" class="w-4 h-4 text-blue-500 mt-0.5"></i> Koordinasi lintas otoritas</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Kesimpulan -->
+                            <div class="bg-gray-100 dark:bg-slate-700 p-6 rounded-2xl mb-8">
+                                <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Kesimpulan</h3>
+                                <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+                                    Fintech merupakan inovasi penting yang mengubah akses layanan keuangan. Dengan dukungan teknologi, regulasi yang jelas, serta pengawasan otoritas, fintech diharapkan mampu meningkatkan literasi dan inklusi keuangan masyarakat Indonesia secara berkelanjutan.
+                                </p>
+                            </div>
+
+                            <!-- Sumber -->
+                            <div class="mt-8 pt-4 border-t border-gray-200 dark:border-gray-700 text-xs text-gray-500 dark:text-gray-400">
+                                <p class="font-bold mb-2">Sumber Referensi:</p>
+                                <ul class="list-none space-y-1">
+                                    <li>• Bank Indonesia. <a href="https://www.bi.go.id/id/edukasi/Pages/mengenal-Financial-Teknologi.aspx" target="_blank" class="text-primary-600 hover:underline">Mengenal Financial Teknologi</a></li>
+                                    <li>• OCBC NISP. <a href="https://www.ocbc.id/id/article/2021/07/12/fintech-adalah" target="_blank" class="text-primary-600 hover:underline">Fintech – Pengertian, Manfaat, Jenis & Dasar Hukum</a></li>
+                                    <li>• IBM Think. <a href="https://www.ibm.com/id-id/think/topics/fintech" target="_blank" class="text-primary-600 hover:underline">Apa itu fintech?</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    `, 
+                    video: "https://www.youtube.com/embed/N-0_sDq_hM0?si=placeholder", 
+                    infographic: "infografis1.png", 
+                    quiz: [
+                        { q: "Apa kepanjangan dari Fintech?", options: ["Financial Technology", "Finance Technic", "Final Technology", "Fast Tech"], a: 0 },
+                        { q: "Manakah yang BUKAN jenis Fintech?", options: ["P2P Lending", "Crowdfunding", "Traditional Banking", "E-Wallet"], a: 2 },
+                        { q: "Aplikasi seperti GoPay dan OVO termasuk kategori?", options: ["Investment", "Payment Gateway", "Insurtech", "Crowdfunding"], a: 1 },
+                        { q: "Apa tujuan utama Fintech?", options: ["Mempersulit transaksi", "Mempermudah layanan keuangan", "Menghapus uang tunai total", "Membuat bank bangkrut"], a: 1 },
+                        { q: "P2P Lending menghubungkan siapa?", options: ["Bank dan Pemerintah", "Peminjam dan Pemberi Pinjaman", "Penjual dan Pembeli", "Guru dan Murid"], a: 1 },
+                        { q: "OJK adalah singkatan dari?", options: ["Otoritas Jasa Keuangan", "Organisasi Jasa Kredit", "Otoritas Jual Kredit", "Operasi Jasa Keuangan"], a: 0 },
+                        { q: "Istilah 'Unbanked' berarti?", options: ["Orang yang punya banyak bank", "Orang yang anti bank", "Orang yang tidak memiliki akses bank", "Bank yang tutup"], a: 2 },
+                        { q: "Apa risiko utama pinjaman online ilegal?", options: ["Bunga rendah", "Data pribadi aman", "Bunga tinggi & intimidasi", "Proses lama"], a: 2 },
+                        { q: "Crowdfunding biasanya digunakan untuk?", options: ["Menabung sendiri", "Penggalangan dana sosial/proyek", "Transfer antar bank", "Membayar pajak"], a: 1 },
+                        { q: "Teknologi apa yang sering mendasari Fintech modern?", options: ["Mesin Uap", "Internet & Mobile App", "Telegraf", "Radio"], a: 1 }
+                    ] 
+                } 
+            }, 
+            { 
+                id: 'm2', 
+                title: 'Jenis & Manfaat Fintech', 
+                desc: 'Ragam layanan keuangan digital modern.', 
+                icon: 'layout-grid', 
+                completed: false, 
+                content: { 
+                    article: `
+                        <div class="prose dark:prose-invert max-w-none">
+                            <h2 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-600 mb-6">Transformasi Keuangan Digital: Ragam Jenis Fintech dan Manfaatnya</h2>
+
+                            <!-- Intro -->
+                            <div class="bg-emerald-50 dark:bg-emerald-900/20 p-6 rounded-2xl mb-8 border border-emerald-100 dark:border-emerald-800">
+                                <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+                                    Pernah membayar belanja hanya dengan scan QR? Atau mengirim uang tanpa harus ke bank? Tanpa disadari, aktivitas tersebut adalah bagian dari <strong>Financial Technology (Fintech)</strong>, sebuah inovasi yang telah mengubah cara masyarakat Indonesia mengelola keuangan di era digital.
+                                </p>
+                                <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+                                    Fintech merupakan gabungan antara teknologi dan layanan keuangan yang dirancang untuk memberikan solusi finansial yang lebih cepat, praktis, dan mudah diakses. Seiring berkembangnya kebutuhan masyarakat akan layanan serba digital, fintech hadir dengan berbagai jenis layanan yang menjawab kebutuhan tersebut.
+                                </p>
+                            </div>
+
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Jenis-Jenis Fintech di Indonesia</h3>
+                            
+                            <div class="grid md:grid-cols-2 gap-6 mb-8">
+                                <!-- 1. P2P -->
+                                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700">
+                                    <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mb-4 text-blue-600"><i data-lucide="users" class="w-5 h-5"></i></div>
+                                    <h4 class="font-bold text-lg mb-2 dark:text-white">1. Peer-to-Peer (P2P) Lending</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-300 mb-3">Layanan peminjaman dana online yang menghubungkan pemberi dan penerima pinjaman secara langsung.</p>
+                                    <div class="bg-yellow-50 dark:bg-yellow-900/20 p-3 rounded-lg border border-yellow-100 dark:border-yellow-800 flex gap-2 items-start">
+                                         <i data-lucide="alert-triangle" class="w-4 h-4 text-yellow-600 mt-0.5 flex-shrink-0"></i>
+                                         <p class="text-xs text-yellow-700 dark:text-yellow-400">Pastikan platform terdaftar di OJK untuk menghindari risiko ilegal.</p>
+                                    </div>
+                                </div>
+
+                                <!-- 2. Crowdfunding -->
+                                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700">
+                                    <div class="w-10 h-10 bg-purple-100 dark:bg-purple-900/30 rounded-full flex items-center justify-center mb-4 text-purple-600"><i data-lucide="heart-handshake" class="w-5 h-5"></i></div>
+                                    <h4 class="font-bold text-lg mb-2 dark:text-white">2. Crowdfunding</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-300">Mempertemukan pihak yang butuh dana dengan pendana/donatur. Digunakan untuk kegiatan sosial, proyek kreatif, hingga usaha rintisan.</p>
+                                </div>
+
+                                <!-- 3. Microfinancing -->
+                                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700">
+                                    <div class="w-10 h-10 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mb-4 text-green-600"><i data-lucide="sprout" class="w-5 h-5"></i></div>
+                                    <h4 class="font-bold text-lg mb-2 dark:text-white">3. Microfinancing</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-300">Fokus pada penyediaan modal bagi masyarakat menengah ke bawah atau usaha mikro yang belum terlayani bank secara optimal.</p>
+                                </div>
+
+                                <!-- 4. Market Comparison -->
+                                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700">
+                                    <div class="w-10 h-10 bg-orange-100 dark:bg-orange-900/30 rounded-full flex items-center justify-center mb-4 text-orange-600"><i data-lucide="scale" class="w-5 h-5"></i></div>
+                                    <h4 class="font-bold text-lg mb-2 dark:text-white">4. Market Comparison & Planner</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-300">Bantu membandingkan produk keuangan (pinjaman, asuransi, investasi) dan merencanakan keuangan sesuai kebutuhan.</p>
+                                </div>
+                                
+                                <!-- 5. Digital Payment -->
+                                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700">
+                                    <div class="w-10 h-10 bg-cyan-100 dark:bg-cyan-900/30 rounded-full flex items-center justify-center mb-4 text-cyan-600"><i data-lucide="smartphone" class="w-5 h-5"></i></div>
+                                    <h4 class="font-bold text-lg mb-2 dark:text-white">5. Digital Payment System</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-300">Paling populer! Bayar pulsa, listrik, belanja, dan cicilan tanpa uang tunai. Sangat mendukung inklusi keuangan.</p>
+                                </div>
+
+                                <!-- 6. Investasi -->
+                                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700">
+                                    <div class="w-10 h-10 bg-rose-100 dark:bg-rose-900/30 rounded-full flex items-center justify-center mb-4 text-rose-600"><i data-lucide="trending-up" class="w-5 h-5"></i></div>
+                                    <h4 class="font-bold text-lg mb-2 dark:text-white">6. Fintech Investasi</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-300">Akses mudah ke reksa dana, saham, emas, dan aset digital lewat aplikasi. Mendorong perencanaan keuangan jangka panjang.</p>
+                                </div>
+                                
+                                <!-- 7. Bank Digital -->
+                                <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 md:col-span-2">
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-10 h-10 bg-indigo-100 dark:bg-indigo-900/30 rounded-full flex items-center justify-center flex-shrink-0 text-indigo-600"><i data-lucide="landmark" class="w-5 h-5"></i></div>
+                                        <div>
+                                            <h4 class="font-bold text-lg mb-2 dark:text-white">7. Bank Digital</h4>
+                                            <p class="text-sm text-gray-600 dark:text-gray-300">Layanan perbankan 100% digital tanpa kantor cabang fisik. Mulai dari buka rekening hingga kelola uang, semua di aplikasi. Efisien dan modern.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Kesimpulan -->
+                            <div class="bg-gray-100 dark:bg-slate-700 p-6 rounded-2xl mb-8">
+                                <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Kesimpulan</h3>
+                                <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+                                    Beragam jenis fintech yang berkembang di Indonesia menunjukkan bahwa teknologi keuangan memiliki peran penting dalam mendukung aktivitas ekonomi masyarakat. Dengan pemanfaatan yang tepat dan didukung oleh regulasi yang jelas, fintech dapat menjadi solusi finansial yang inklusif, efisien, dan berkelanjutan.
+                                </p>
+                            </div>
+
+                            <!-- Sumber -->
+                            <div class="mt-8 pt-4 border-t border-gray-200 dark:border-gray-700 text-xs text-gray-500 dark:text-gray-400">
+                                <p class="font-bold mb-2">Sumber Referensi:</p>
+                                <ul class="list-none space-y-1">
+                                    <li>• Kementerian Keuangan RI. <a href="https://www.djkn.kemenkeu.go.id/kpknl-semarang/baca-artikel/16528/Transformasi-Keuangan-melalui-Fintech-Solusi-Finansial-bagi-Masyarakat-Indonesia.html" target="_blank" class="text-primary-600 hover:underline">Transformasi Keuangan melalui Fintech</a></li>
+                                    <li>• Universitas Bakrie. <a href="https://bakrie.ac.id/articles/426-kenalan-dengan-jenis-jenis-financial-technology-di-indonesia.html" target="_blank" class="text-primary-600 hover:underline">Kenalan dengan Jenis-jenis Financial Technology</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    `,
+                    video: "https://www.youtube.com/embed/N-0_sDq_hM0?si=placeholder", 
+                    infographic: "infografis2.png", 
+                    quiz: [] 
+                } 
+            },
+            { 
+                id: 'm3', 
+                title: 'Keamanan & Privasi', 
+                desc: 'Cara Fintech melindungi data dan transaksi Anda.', 
+                icon: 'shield-check', 
+                completed: false, 
+                content: { 
+                    article: `
+                        <div class="prose dark:prose-invert max-w-none">
+                            <h2 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-orange-600 mb-6">Data Aman, Transaksi Nyaman: Cara Fintech Melindungi Keamanan dan Privasi Pengguna</h2>
+
+                            <!-- Intro -->
+                            <div class="bg-slate-50 dark:bg-slate-800 p-6 rounded-2xl mb-8 border border-slate-200 dark:border-slate-700">
+                                <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+                                    Pernah merasa khawatir data pribadi kamu bocor saat menggunakan aplikasi keuangan digital? Kekhawatiran tersebut sangat wajar. Di era digital saat ini, layanan financial technology (fintech) semakin berkembang pesat. Namun, di balik kemudahan tersebut, terdapat tantangan besar terkait <strong>keamanan dan privasi data pengguna</strong>.
+                                </p>
+                                <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+                                    Berbagai data sensitif seperti identitas pribadi, informasi rekening, hingga riwayat transaksi tersimpan dalam sistem fintech. Oleh karena itu, keamanan digital menjadi faktor krusial dalam menjaga kepercayaan masyarakat.
+                                </p>
+                            </div>
+
+                            <!-- Importance -->
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Mengapa Keamanan dan Privasi Data Sangat Penting?</h3>
+                            <p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
+                                Seiring meningkatnya penggunaan fintech, risiko kejahatan siber juga semakin tinggi. Jika data pengguna tidak dilindungi dengan baik, dampaknya bisa sangat serius, mulai dari penipuan digital, penyalahgunaan identitas, hingga kerugian finansial. Selain merugikan pengguna, kebocoran data juga dapat merusak reputasi perusahaan fintech.
+                            </p>
+
+                            <!-- Threats -->
+                            <div class="mb-10">
+                                <h3 class="text-xl font-bold text-red-600 dark:text-red-400 mb-4 flex items-center gap-2">
+                                    <i data-lucide="alert-octagon" class="w-6 h-6"></i> Ancaman Keamanan Digital
+                                </h3>
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div class="bg-red-50 dark:bg-red-900/20 p-4 rounded-xl border border-red-100 dark:border-red-800 flex items-start gap-3">
+                                        <i data-lucide="user-x" class="w-5 h-5 text-red-500 mt-1"></i>
+                                        <span class="text-sm text-gray-700 dark:text-gray-200">Peretasan sistem dan pencurian data pribadi</span>
+                                    </div>
+                                    <div class="bg-red-50 dark:bg-red-900/20 p-4 rounded-xl border border-red-100 dark:border-red-800 flex items-start gap-3">
+                                        <i data-lucide="database" class="w-5 h-5 text-red-500 mt-1"></i>
+                                        <span class="text-sm text-gray-700 dark:text-gray-200">Akses ilegal ke basis data pengguna</span>
+                                    </div>
+                                    <div class="bg-red-50 dark:bg-red-900/20 p-4 rounded-xl border border-red-100 dark:border-red-800 flex items-start gap-3">
+                                        <i data-lucide="mail-warning" class="w-5 h-5 text-red-500 mt-1"></i>
+                                        <span class="text-sm text-gray-700 dark:text-gray-200">Penipuan digital (Phishing) & penyalahgunaan akun</span>
+                                    </div>
+                                    <div class="bg-red-50 dark:bg-red-900/20 p-4 rounded-xl border border-red-100 dark:border-red-800 flex items-start gap-3">
+                                        <i data-lucide="lock" class="w-5 h-5 text-red-500 mt-1"></i>
+                                        <span class="text-sm text-gray-700 dark:text-gray-200">Ransomware (serangan pengunci sistem)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Strategies -->
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Strategi Perlindungan Data Fintech</h3>
+                            <div class="space-y-4 mb-8">
+                                <div class="flex gap-4 p-4 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700">
+                                    <div class="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center text-green-600 flex-shrink-0 font-bold text-lg">1</div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900 dark:text-white text-lg">Enkripsi Data</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-300">Mengubah data menjadi kode acak agar tidak dapat dibaca pihak tak berwenang, baik saat disimpan maupun dikirim.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4 p-4 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700">
+                                    <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center text-blue-600 flex-shrink-0 font-bold text-lg">2</div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900 dark:text-white text-lg">Otentikasi Dua Faktor (2FA)</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-300">Wajib verifikasi dua tahap (misal: password + kode OTP/biometrik) untuk lapisan keamanan ganda.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4 p-4 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700">
+                                    <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-full flex items-center justify-center text-purple-600 flex-shrink-0 font-bold text-lg">3</div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900 dark:text-white text-lg">Pemantauan Real-Time (AI)</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-300">Menggunakan kecerdasan buatan untuk mendeteksi pola transaksi mencurigakan secara instan.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4 p-4 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700">
+                                    <div class="w-12 h-12 bg-orange-100 dark:bg-orange-900/30 rounded-full flex items-center justify-center text-orange-600 flex-shrink-0 font-bold text-lg">4</div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900 dark:text-white text-lg">Kepatuhan Regulasi</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-300">Mematuhi aturan perlindungan data untuk memastikan pengelolaan yang aman dan bertanggung jawab.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4 p-4 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700">
+                                    <div class="w-12 h-12 bg-cyan-100 dark:bg-cyan-900/30 rounded-full flex items-center justify-center text-cyan-600 flex-shrink-0 font-bold text-lg">5</div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900 dark:text-white text-lg">Edukasi Pengguna</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-300">Memberikan wawasan kepada pengguna agar waspada terhadap penipuan dan menjaga kerahasiaan akun.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Trust -->
+                            <div class="mb-8">
+                                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Keamanan sebagai Kunci Kepercayaan</h3>
+                                <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                                    Keamanan bukan hanya tugas IT, tapi budaya perusahaan. Sistem yang kuat membangun kepercayaan, mencegah kejahatan, dan menjaga keberlangsungan bisnis di tengah persaingan ketat.
+                                </p>
+                            </div>
+
+                            <!-- Conclusion -->
+                            <div class="bg-gray-100 dark:bg-slate-700 p-6 rounded-2xl mb-8">
+                                <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Kesimpulan</h3>
+                                <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+                                    Keamanan dan privasi data merupakan fondasi utama dalam ekosistem fintech. Dengan penerapan teknologi tepat, kepatuhan regulasi, serta edukasi pengguna, fintech dapat memberikan layanan inovatif yang aman dan terpercaya.
+                                </p>
+                            </div>
+
+                            <!-- Sources -->
+                            <div class="mt-8 pt-4 border-t border-gray-200 dark:border-gray-700 text-xs text-gray-500 dark:text-gray-400">
+                                <p class="font-bold mb-2">Sumber Referensi:</p>
+                                <ul class="list-none space-y-1">
+                                    <li>• BINUS University. <a href="https://sis.binus.ac.id/2019/11/20/cara-fintech-menjaga-keamanan-dan-privacy-data-pelanggan/" target="_blank" class="text-primary-600 hover:underline">Cara Fintech Menjaga Keamanan Data</a></li>
+                                    <li>• BTECH. <a href="https://btech.id/id/news/the-importance-of-digital-security-for-the-fintech-industry/" target="_blank" class="text-primary-600 hover:underline">The Importance of Digital Security</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    `, 
+                    video: "...", 
+                    infographic: "infografis3.png", 
+                    quiz: [] 
+                } 
+            },
+            { 
+                id: 'm4', 
+                title: 'Regulasi Fintech', 
+                desc: 'Memahami aturan main dan perlindungan konsumen.', 
+                icon: 'scale', 
+                completed: false, 
+                content: { 
+                    article: `
+                        <div class="prose dark:prose-invert max-w-none">
+                            <h2 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 mb-6">Fintech Aman, Inovasi Lancar: Regulasi Indonesia yang Melindungi Konsumen</h2>
+
+                            <!-- Intro -->
+                            <div class="bg-indigo-50 dark:bg-indigo-900/20 p-6 rounded-2xl mb-8 border border-indigo-100 dark:border-indigo-800">
+                                <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+                                    Bayangkan jika layanan fintech boleh berjalan tanpa aturan: data pribadi bisa disalahgunakan, biaya layanan tidak transparan, bahkan penipuan bisa merajalela. Di sisi lain, regulasi yang terlalu ketat juga bisa membuat inovasi macet.
+                                </p>
+                                <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+                                    Karena itu, Indonesia membutuhkan regulasi yang seimbang: mendorong inovasi, tapi tetap melindungi konsumen. Regulasi menjadi fondasi penting agar ekosistem fintech tumbuh sehat dan aman.
+                                </p>
+                            </div>
+
+                            <!-- Regulators -->
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Siapa yang Mengatur Fintech di Indonesia?</h3>
+                            <div class="grid md:grid-cols-2 gap-4 mb-8">
+                                <div class="bg-white dark:bg-slate-800 p-5 rounded-xl border border-gray-200 dark:border-slate-700 flex flex-col items-center text-center">
+                                    <div class="w-12 h-12 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center text-red-600 mb-3"><i data-lucide="building-2" class="w-6 h-6"></i></div>
+                                    <h4 class="font-bold text-gray-900 dark:text-white">Otoritas Jasa Keuangan (OJK)</h4>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">Mengawasi aktivitas jasa keuangan, inovasi keuangan digital, dan layanan seperti P2P lending.</p>
+                                </div>
+                                <div class="bg-white dark:bg-slate-800 p-5 rounded-xl border border-gray-200 dark:border-slate-700 flex flex-col items-center text-center">
+                                    <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center text-blue-600 mb-3"><i data-lucide="landmark" class="w-6 h-6"></i></div>
+                                    <h4 class="font-bold text-gray-900 dark:text-white">Bank Indonesia (BI)</h4>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">Fokus pada aspek sistem pembayaran, uang elektronik, dan kelancaran transaksi.</p>
+                                </div>
+                            </div>
+
+                            <!-- Impact -->
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Regulasi Itu Menghambat atau Membantu?</h3>
+                            <p class="text-gray-600 dark:text-gray-300 mb-4">Regulasi fintech justru bisa menjadi “jalur aman” untuk inovasi.</p>
+                            <ul class="list-none space-y-2 mb-8">
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-green-500 mt-0.5"></i>
+                                    <span class="text-gray-700 dark:text-gray-300">Menetapkan standar yang harus dipenuhi.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-green-500 mt-0.5"></i>
+                                    <span class="text-gray-700 dark:text-gray-300">Panduan pengelolaan risiko.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-green-500 mt-0.5"></i>
+                                    <span class="text-gray-700 dark:text-gray-300">Memberi kepastian hukum bagi konsumen.</span>
+                                </li>
+                            </ul>
+
+                            <!-- Key Regulation -->
+                            <div class="bg-amber-50 dark:bg-amber-900/20 p-6 rounded-2xl mb-8 border-l-4 border-amber-500">
+                                <h4 class="text-lg font-bold text-amber-800 dark:text-amber-400 mb-2">Contoh Regulasi Kunci: POJK Inovasi Keuangan Digital</h4>
+                                <p class="text-sm text-gray-700 dark:text-gray-300">
+                                    <strong>POJK No. 13/POJK.02/2018</strong> memberi kerangka agar inovasi fintech berjalan legal. Regulasi ini mendorong mekanisme <em>regulatory sandbox</em> (uji coba) sehingga inovasi bisa berkembang tanpa mengorbankan keamanan.
+                                </p>
+                            </div>
+
+                            <!-- Consumer Protection -->
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Perlindungan Konsumen: Fokus Utama</h3>
+                            <div class="grid md:grid-cols-2 gap-4 mb-8">
+                                <div class="flex gap-3 items-start">
+                                    <div class="w-8 h-8 bg-gray-100 dark:bg-slate-700 rounded-lg flex items-center justify-center text-gray-600 dark:text-gray-300 flex-shrink-0 font-bold">1</div>
+                                    <p class="text-gray-600 dark:text-gray-300 text-sm pt-1.5">Informasi layanan harus jelas dan tidak menyesatkan.</p>
+                                </div>
+                                <div class="flex gap-3 items-start">
+                                    <div class="w-8 h-8 bg-gray-100 dark:bg-slate-700 rounded-lg flex items-center justify-center text-gray-600 dark:text-gray-300 flex-shrink-0 font-bold">2</div>
+                                    <p class="text-gray-600 dark:text-gray-300 text-sm pt-1.5">Risiko, biaya, dan ketentuan harus transparan.</p>
+                                </div>
+                                <div class="flex gap-3 items-start">
+                                    <div class="w-8 h-8 bg-gray-100 dark:bg-slate-700 rounded-lg flex items-center justify-center text-gray-600 dark:text-gray-300 flex-shrink-0 font-bold">3</div>
+                                    <p class="text-gray-600 dark:text-gray-300 text-sm pt-1.5">Data pribadi konsumen wajib dilindungi.</p>
+                                </div>
+                                <div class="flex gap-3 items-start">
+                                    <div class="w-8 h-8 bg-gray-100 dark:bg-slate-700 rounded-lg flex items-center justify-center text-gray-600 dark:text-gray-300 flex-shrink-0 font-bold">4</div>
+                                    <p class="text-gray-600 dark:text-gray-300 text-sm pt-1.5">Ada mekanisme pengaduan & penyelesaian sengketa.</p>
+                                </div>
+                            </div>
+
+                            <!-- Challenges -->
+                            <div class="mb-8">
+                                <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">Tantangan Regulasi</h3>
+                                <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-300 marker:text-primary-500 list-disc list-inside">
+                                    <li>Teknologi berkembang sangat cepat → aturan harus adaptif</li>
+                                    <li>Perlindungan data pribadi → risiko kebocoran data masih tinggi</li>
+                                    <li>Pengawasan industri yang tumbuh pesat → butuh RegTech</li>
+                                    <li>Edukasi konsumen → literasi agar tidak mudah tertipu</li>
+                                </ul>
+                            </div>
+
+                            <!-- Conclusion -->
+                            <div class="bg-gray-100 dark:bg-slate-700 p-6 rounded-2xl mb-8">
+                                <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Kesimpulan</h3>
+                                <p class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+                                    Regulasi fintech di Indonesia berperan besar dalam menciptakan ekosistem yang inovatif, aman, dan melindungi konsumen. Dengan regulasi yang terus diperbarui dan pengawasan yang kuat, fintech dapat berkembang secara berkelanjutan.
+                                </p>
+                            </div>
+
+                            <!-- Sources -->
+                            <div class="mt-8 pt-4 border-t border-gray-200 dark:border-gray-700 text-xs text-gray-500 dark:text-gray-400">
+                                <p class="font-bold mb-2">Sumber Referensi:</p>
+                                <ul class="list-none space-y-1">
+                                    <li>• JIMPA. <a href="https://jim.stebisigm.ac.id/index.php/jimpa/article/download/320/189" target="_blank" class="text-primary-600 hover:underline">Regulasi Fintech di Indonesia</a></li>
+                                    <li>• OJK. <a href="https://ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Pages/Siaran-Pers-OJK-Fokus-Kebijakan-Perlindungan-Konsumen-Fintech.aspx" target="_blank" class="text-primary-600 hover:underline">OJK Fokus Kebijakan Perlindungan Konsumen</a></li>
+                                    <li>• LPS. <a href="https://lps.go.id/penguatan-regulasi-dan-pengawasan-demi-perlindungan-konsumen-fintech/" target="_blank" class="text-primary-600 hover:underline">Penguatan Regulasi dan Pengawasan</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    `, 
+                    video: "...", 
+                    infographic: "infografis4.png", 
+                    quiz: [] 
+                } 
+            }
+        ];
+
+        // Data Kelas Pro (Database)
+        const proClassesDatabase = [
+            { id: 'pro1', title: 'Mengenal Fintech : Inovasi, Risiko, dan Perlindungan Digital', speaker: 'Haikal Hakiky S. Bns', price: 1500000, image: 'seminar1.png', level: 'Advanced', rating: 4.9, link: 'https://zoom.us/j/finlite-saham-masterclass' },
+            { id: 'pro2', title: 'Ragam Fintech', speaker: 'Johara S. Bns', price: 999000, image: 'seminar2.png', level: 'Intermediate', rating: 4.7, link: 'https://zoom.us/j/finlite-crypto-trading' },
+            { id: 'pro3', title: 'Aman Bertransaksi Di dunia Digital', speaker: 'Aisha Novira S. Bns', price: 750000, image: 'seminar3.png', level: 'Beginner', rating: 4.8, link: 'https://meet.google.com/finlite-family-plan' },
+            { id: 'pro4', title: 'Regulasi Fintech', speaker: 'Olla Giare S. Bns', price: 1200000, image: 'seminar4.png', level: 'Intermediate', rating: 4.6, link: 'https://zoom.us/j/finlite-properti-101' }
+        ];
+
+        // Data Produk Digital
+        const digitalProductsDatabase = [
+            { id: 't1', type: 'template', title: 'Template Financial Goal Planner', price: 49000, image: 'https://placehold.co/600x400/10b981/ffffff?text=Goal+Planner', desc: 'Rencanakan tujuan keuanganmu dengan rapi dan terukur.', fileType: 'Excel/GSheets' },
+            { id: 't2', type: 'template', title: 'Template Cash Flow & Expense Tracker', price: 59000, image: 'https://placehold.co/600x400/3b82f6/ffffff?text=Cash+Flow', desc: 'Lacak pemasukan dan pengeluaran harian dengan mudah.', fileType: 'Excel/GSheets' },
+            { id: 't3', type: 'template', title: 'Template Investment & Asset Tracker', price: 69000, image: 'https://placehold.co/600x400/8b5cf6/ffffff?text=Asset+Tracker', desc: 'Pantau pertumbuhan portofolio investasi dan asetmu.', fileType: 'Excel/GSheets' },
+            { id: 'e1', type: 'ebook', title: 'E-Book Sebelum Umur 30, Punya Aset', price: 99000, image: 'https://placehold.co/400x600/f59e0b/ffffff?text=Ebook+Aset', desc: 'Strategi praktis membangun kekayaan di usia muda.', fileType: 'PDF' },
+            { id: 'e2', type: 'ebook', title: 'E-Book Dari Jajan ke Saham', price: 89000, image: 'https://placehold.co/400x600/ef4444/ffffff?text=Ebook+Saham', desc: 'Ubah uang jajanmu menjadi lembar saham perusahaan.', fileType: 'PDF' },
+            { id: 'e3', type: 'ebook', title: 'E-Book Uang Muda, Mindset Kaya', price: 79000, image: 'https://placehold.co/400x600/06b6d4/ffffff?text=Ebook+Mindset', desc: 'Membangun pola pikir finansial yang kuat sejak dini.', fileType: 'PDF' }
+        ];
+
+        // State Management
+        const initialUserData = { name: '', email: '', coins: 50, modulesCompleted: [], level: 'Pemula', darkMode: false };
+        let appState = JSON.parse(localStorage.getItem(STORAGE_KEY)) || { user: initialUserData };
+        
+        if (!appState.testimonials) {
+            appState.testimonials = [
+                { name: "Rina Wati", role: "Mahasiswi Ekonomi", text: "Finlite Academy mengubah cara saya mengatur keuangan. Materinya mudah dipahami.", rating: 5, avatar: "R" },
+                { name: "Dimas Anggara", role: "Freelancer", text: "Fitur gamifikasi koinnya bikin ketagihan belajar!", rating: 5, avatar: "D" }
+            ];
+        }
+
+        let currentPage = 'home';
+        let currentParams = {}; 
+        let isMobileMenuOpen = false;
+        let selectedItemId = null;
+        let selectedPaymentMethod = 'qris';
+
+        // Helper Functions
+        function getModules() { return modulesDatabase.map(m => ({ ...m, completed: appState.user.modulesCompleted.includes(m.id) })); }
+        function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); if (appState.user.darkMode) document.documentElement.classList.add('dark'); else document.documentElement.classList.remove('dark'); }
+        saveState();
+        const formatRupiah = (num) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num);
+        function renderStars(rating) { let s=''; for(let i=0;i<5;i++) s+= i<rating ? `<i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>` : `<i data-lucide="star" class="w-4 h-4 text-gray-300 dark:text-slate-600"></i>`; return `<div class="flex gap-1 mb-3">${s}</div>`; }
+        function showToast(msg, type='info') { const c=document.getElementById('toast-container'); const e=document.createElement('div'); const cl={success:'bg-green-600',error:'bg-red-600',info:'bg-blue-600'}; e.className=`${cl[type]} text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 transform translate-x-10 opacity-0 transition-all duration-300`; e.innerHTML=`<i data-lucide="${type==='success'?'check':'info'}" class="w-4 h-4"></i> ${msg}`; c.appendChild(e); lucide.createIcons(); requestAnimationFrame(()=>e.classList.remove('translate-x-10','opacity-0')); setTimeout(()=>{e.classList.add('opacity-0');setTimeout(()=>e.remove(),300)},3000); }
+        function closeModal(id) { document.getElementById(id).classList.remove('visible','opacity-100'); document.getElementById(id).classList.add('invisible','opacity-0'); }
+        function openModal(id) { document.getElementById(id).classList.remove('invisible','opacity-0'); document.getElementById(id).classList.add('visible','opacity-100'); }
+        function handleAddTestimonial(e) { e.preventDefault(); appState.testimonials.unshift({ name: document.getElementById('t-name').value, role: document.getElementById('t-role').value, rating: document.getElementById('t-rating').value, text: document.getElementById('t-text').value, avatar: document.getElementById('t-name').value.charAt(0).toUpperCase() }); saveState(); closeModal('testimonial-modal'); showToast('Ulasan ditambahkan!','success'); renderApp(); }
+        function navigateTo(p, params={}) { if(p!=='login' && !appState.user.name) return navigateTo('login'); currentPage=p; currentParams=params; isMobileMenuOpen=false; renderApp(); window.scrollTo(0,0); }
+        function toggleMobileMenu() { isMobileMenuOpen=!isMobileMenuOpen; document.getElementById('mobile-menu').classList.toggle('open', isMobileMenuOpen); }
+        function toggleDarkMode() { appState.user.darkMode = !appState.user.darkMode; saveState(); renderApp(); }
+
+        // --- PAYMENT FUNCTIONS ---
+        function openPaymentModal(itemId) {
+            const item = proClassesDatabase.find(c => c.id === itemId) || digitalProductsDatabase.find(p => p.id === itemId);
+            if (!item) return;
+            selectedItemId = itemId;
+            selectedPaymentMethod = 'qris';
+
+            const modalContent = document.getElementById('payment-modal-content');
+            modalContent.innerHTML = `
+                <div class="bg-gradient-to-r from-primary-600 to-primary-800 p-6 text-white">
+                    <h3 class="text-sm uppercase tracking-wide opacity-80 mb-1">Metode Pembayaran</h3>
+                    <h2 class="text-2xl font-bold mb-2">${formatRupiah(item.price)}</h2>
+                    <p class="text-sm opacity-90 line-clamp-1">${item.title}</p>
+                </div>
+                <div class="p-6">
+                    <p class="text-sm text-gray-500 mb-4 dark:text-gray-400">Pilih Cara Bayar:</p>
+                    <div class="space-y-3 mb-6">
+                        <label class="flex items-center gap-3 p-3 border border-gray-200 dark:border-slate-600 rounded-xl cursor-pointer hover:bg-gray-50 dark:hover:bg-slate-700 transition" onclick="selectedPaymentMethod='qris'">
+                            <input type="radio" name="payment" class="w-4 h-4 text-primary-600" checked>
+                            <div class="flex-1">
+                                <span class="block font-bold text-gray-800 dark:text-white">QRIS</span>
+                                <span class="text-xs text-gray-500">Scan (GoPay, OVO, Dana)</span>
+                            </div>
+                            <i data-lucide="qr-code" class="w-5 h-5 text-gray-400"></i>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 border border-gray-200 dark:border-slate-600 rounded-xl cursor-pointer hover:bg-gray-50 dark:hover:bg-slate-700 transition" onclick="selectedPaymentMethod='bank'">
+                            <input type="radio" name="payment" class="w-4 h-4 text-primary-600">
+                            <div class="flex-1">
+                                <span class="block font-bold text-gray-800 dark:text-white">Virtual Account</span>
+                                <span class="text-xs text-gray-500">BCA, Mandiri, BRI</span>
+                            </div>
+                            <i data-lucide="credit-card" class="w-5 h-5 text-gray-400"></i>
+                        </label>
+                    </div>
+                    <button onclick="showPaymentInstruction()" class="w-full bg-primary-600 text-white font-bold py-3 rounded-xl hover:bg-primary-700 transition shadow-lg flex items-center justify-center gap-2">
+                        Lanjut Bayar <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `;
+            openModal('payment-modal');
+            lucide.createIcons();
+        }
+
+        function showPaymentInstruction() {
+            const item = proClassesDatabase.find(c => c.id === selectedItemId) || digitalProductsDatabase.find(p => p.id === selectedItemId);
+            const modalContent = document.getElementById('payment-modal-content');
+            
+            let instructionHtml = '';
+            
+            if (selectedPaymentMethod === 'qris') {
+                instructionHtml = `
+                    <div class="text-center">
+                        <p class="text-sm text-gray-500 mb-4 dark:text-gray-300">Scan QRIS di bawah ini:</p>
+                        <div class="bg-white p-4 rounded-xl border border-gray-200 inline-block mb-4 shadow-sm">
+                            <img src="https://placehold.co/200x200/000000/ffffff?text=QRIS+Finlite" alt="QRIS Code" class="w-48 h-48">
+                        </div>
+                        <p class="text-xs text-gray-400 mb-6">Mendukung: GoPay, OVO, Dana, LinkAja</p>
+                    </div>
+                `;
+            } else {
+                const vaNumber = "8800" + Math.floor(10000000 + Math.random() * 90000000);
+                instructionHtml = `
+                    <div class="text-center">
+                        <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-xl mb-6 border border-blue-100 dark:border-blue-800">
+                            <p class="text-xs text-gray-500 dark:text-gray-400 mb-1 uppercase tracking-wide">Nomor Virtual Account (BCA)</p>
+                            <div class="flex items-center justify-center gap-2">
+                                <span class="text-2xl font-mono font-bold text-gray-800 dark:text-white tracking-widest">${vaNumber}</span>
+                                <button onclick="navigator.clipboard.writeText('${vaNumber}'); showToast('Disalin!', 'success')" class="p-1 hover:bg-gray-200 dark:hover:bg-slate-700 rounded transition"><i data-lucide="copy" class="w-4 h-4 text-primary-600"></i></button>
+                            </div>
+                        </div>
+                        <div class="text-left text-sm text-gray-500 dark:text-gray-400 space-y-2 mb-6 px-4 bg-gray-50 dark:bg-slate-700/50 p-3 rounded-lg">
+                            <p class="font-semibold text-gray-700 dark:text-gray-300 mb-1">Cara Bayar:</p>
+                            <p>1. Buka M-Banking BCA</p>
+                            <p>2. Pilih m-Transfer > BCA Virtual Account</p>
+                            <p>3. Masukkan nomor di atas</p>
+                            <p>4. Masukkan PIN Anda</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            modalContent.innerHTML = `
+                <div class="bg-gradient-to-r from-primary-600 to-primary-800 p-6 text-white flex justify-between items-center">
+                    <div>
+                        <h3 class="text-sm uppercase opacity-80">Total Tagihan</h3>
+                        <h2 class="text-2xl font-bold">${formatRupiah(item.price)}</h2>
+                    </div>
+                    <button onclick="openPaymentModal('${selectedItemId}')" class="text-white/80 hover:text-white text-sm bg-white/10 px-3 py-1 rounded-lg">Ubah</button>
+                </div>
+                <div class="p-6">
+                    ${instructionHtml}
+                    <button onclick="processPayment()" class="w-full bg-green-600 text-white font-bold py-3 rounded-xl hover:bg-green-700 transition shadow-lg flex items-center justify-center gap-2">
+                        Saya Sudah Bayar <i data-lucide="check" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function processPayment() {
+            const btn = document.querySelector('#payment-modal-content button:last-child');
+            btn.disabled = true;
+            btn.innerHTML = `<span class="animate-spin mr-2">⏳</span> Memproses...`;
+
+            setTimeout(() => {
+                closeModal('payment-modal');
+                showSuccess(selectedItemId);
+            }, 2000);
+        }
+
+        function showSuccess(itemId) {
+            let item = proClassesDatabase.find(c => c.id === itemId);
+            let type = 'class';
+            if (!item) {
+                item = digitalProductsDatabase.find(p => p.id === itemId);
+                type = 'product';
+            }
+
+            const modalContent = document.getElementById('success-modal-content');
+            let contentBody = '';
+            if (type === 'class') {
+                contentBody = `
+                    <p class="text-gray-500 dark:text-gray-400 mb-6 text-sm">Selamat, Anda telah terdaftar di kelas <br><strong>${item.title}</strong>.</p>
+                    <div class="bg-primary-50 dark:bg-slate-700 p-5 rounded-2xl mb-6 text-left border border-primary-100 dark:border-slate-600">
+                        <p class="text-xs text-gray-500 dark:text-gray-300 mb-2 font-bold uppercase tracking-wide">Link Akses Kelas (Zoom/Meet):</p>
+                        <div class="flex items-center gap-2 bg-white dark:bg-slate-800 p-1 rounded-xl border border-gray-200 dark:border-slate-600">
+                            <input type="text" value="${item.link}" readonly class="w-full bg-transparent px-3 py-2 text-sm text-primary-600 font-mono outline-none truncate">
+                            <button onclick="navigator.clipboard.writeText('${item.link}'); showToast('Link disalin!', 'success')" class="p-2 hover:bg-gray-100 dark:hover:bg-slate-700 rounded-lg transition">
+                                <i data-lucide="copy" class="w-4 h-4 text-gray-500"></i>
+                            </button>
+                        </div>
+                        <p class="text-xs text-orange-500 mt-3 flex items-center gap-1"><i data-lucide="alert-circle" class="w-3 h-3"></i> Mohon simpan link ini sekarang!</p>
+                    </div>
+                `;
+            } else {
+                const downloadLink = `https://finlite.id/download/${item.id}/${Math.floor(Math.random()*10000)}`;
+                contentBody = `
+                    <p class="text-gray-500 dark:text-gray-400 mb-6 text-sm">Terima kasih! Produk <strong>${item.title}</strong> siap diunduh.</p>
+                    <div class="bg-green-50 dark:bg-slate-700 p-5 rounded-2xl mb-6 text-left border border-green-100 dark:border-slate-600">
+                        <p class="text-xs text-gray-500 dark:text-gray-300 mb-2 font-bold uppercase tracking-wide">Link Download (${item.fileType}):</p>
+                        <div class="flex items-center gap-2 bg-white dark:bg-slate-800 p-1 rounded-xl border border-gray-200 dark:border-slate-600">
+                            <input type="text" value="${downloadLink}" readonly class="w-full bg-transparent px-3 py-2 text-sm text-green-600 font-mono outline-none truncate">
+                            <button onclick="navigator.clipboard.writeText('${downloadLink}'); showToast('Link disalin!', 'success')" class="p-2 hover:bg-gray-100 dark:hover:bg-slate-700 rounded-lg transition">
+                                <i data-lucide="copy" class="w-4 h-4 text-gray-500"></i>
+                            </button>
+                        </div>
+                        <button onclick="window.open('#', '_blank'); showToast('Mengunduh...', 'success')" class="mt-3 w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded-lg text-xs flex items-center justify-center gap-2">
+                            <i data-lucide="download" class="w-3 h-3"></i> Unduh File Sekarang
+                        </button>
+                    </div>
+                `;
+            }
+
+            modalContent.innerHTML = `
+                <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4 animate-bounce-subtle shadow-sm">
+                    <i data-lucide="check-circle" class="w-10 h-10"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Pembayaran Berhasil!</h3>
+                ${contentBody}
+                <button onclick="closeModal('success-modal')" class="w-full bg-gray-100 dark:bg-slate-700 text-gray-700 dark:text-white font-bold py-3 rounded-xl hover:bg-gray-200 dark:hover:bg-slate-600 transition">
+                    Tutup
+                </button>
+            `;
+            
+            openModal('success-modal');
+            lucide.createIcons();
+            showToast('Transaksi Berhasil', 'success');
+        }
+
+        // --- COMPONENTS & VIEWS ---
+
+        function Navbar() {
+            const navItems = [ { id: 'home', label: 'Beranda' }, { id: 'modules', label: 'Modul' }, { id: 'pro_class', label: 'Kelas Pro' }, { id: 'fintech_digital', label: 'Fintech Digital' }, { id: 'about', label: 'Tentang Kami' } ];
+            const navLinksDesktop = navItems.map(item => `<button onclick="navigateTo('${item.id}')" class="text-sm font-medium transition-colors ${currentPage === item.id ? 'text-primary-600 dark:text-primary-400 font-bold' : 'text-gray-600 hover:text-primary-600 dark:text-gray-300 dark:hover:text-white'}">${item.label}</button>`).join('');
+            const navLinksMobile = navItems.map(item => `<button onclick="navigateTo('${item.id}')" class="block w-full text-left px-4 py-3 text-sm font-medium border-b border-gray-100 dark:border-slate-700 ${currentPage === item.id ? 'text-primary-600 bg-primary-50 dark:bg-slate-800' : 'text-gray-600 dark:text-gray-300'}">${item.label}</button>`).join('');
+            return `<nav class="fixed top-0 w-full z-40 glass shadow-sm"><div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between"><div class="flex items-center gap-2 cursor-pointer" onclick="navigateTo('home')"><div class="bg-primary-600 p-1.5 rounded-lg"><i data-lucide="graduation-cap" class="w-6 h-6 text-white"></i></div><span class="hidden md:inline text-xl font-bold text-gray-800 dark:text-white">Finlite<span class="text-primary-600">Academy</span></span></div><div class="hidden md:flex items-center gap-6">${navLinksDesktop}</div><div class="flex items-center gap-2 md:gap-4"><button onclick="toggleDarkMode()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-slate-800 transition"><i data-lucide="${appState.user.darkMode ? 'sun' : 'moon'}" class="w-5 h-5 dark:text-white"></i></button><div class="flex items-center gap-1 bg-yellow-100 dark:bg-yellow-900/30 px-2 md:px-3 py-1 rounded-full cursor-pointer" title="Koin Anda" onclick="navigateTo('leaderboard')"><i data-lucide="gem" class="w-4 h-4 text-accent-dark"></i><span class="font-bold text-accent-dark text-sm">${appState.user.coins}</span></div><button onclick="navigateTo('profile')" class="w-8 h-8 bg-primary-600 rounded-full text-white font-bold flex items-center justify-center">${appState.user.name.charAt(0)}</button><button onclick="toggleMobileMenu()" class="md:hidden p-2 text-gray-600 dark:text-white"><i data-lucide="menu" class="w-6 h-6"></i></button></div></div><div id="mobile-menu" class="md:hidden bg-white dark:bg-slate-900 border-t dark:border-slate-700 shadow-lg absolute w-full left-0 top-16 z-30">${navLinksMobile}</div></nav><div class="h-16"></div>`;
+        }
+
+        function HomeView() {
+            const modules = getModules();
+            const completed = modules.filter(m => m.completed).length;
+            const progress = Math.round((completed / modules.length) * 100);
+            const testimonialsHtml = appState.testimonials.map(t => `<div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-gray-100 dark:border-slate-700 shadow-sm relative hover:shadow-md transition"><div class="absolute top-6 right-6 opacity-20"><i data-lucide="quote" class="w-8 h-8 text-gray-400 dark:text-slate-400"></i></div>${renderStars(t.rating)}<p class="text-gray-600 dark:text-gray-300 italic mb-6 text-sm leading-relaxed">"${t.text}"</p><div class="flex items-center gap-3 mt-auto"><div class="w-10 h-10 bg-gradient-to-br from-primary-400 to-primary-600 rounded-full flex items-center justify-center font-bold text-white shadow-sm">${t.avatar}</div><div><h4 class="font-bold text-sm text-gray-900 dark:text-white">${t.name}</h4><p class="text-xs text-gray-500 dark:text-gray-400">${t.role}</p></div></div></div>`).join('');
+
+            return `
+                ${Navbar()}
+                <main class="max-w-7xl mx-auto px-4 py-8 animate-fade-in">
+                    <div class="bg-gradient-to-r from-primary-600 to-primary-800 rounded-3xl p-8 text-white shadow-xl mb-12 relative overflow-hidden">
+                        <div class="relative z-10"><h1 class="text-3xl font-bold mb-2">Halo, ${appState.user.name} 👋</h1><p class="opacity-90 mb-6 max-w-lg">Lanjutkan perjalanan literasi keuanganmu hari ini.</p><div class="flex flex-wrap gap-3"><button onclick="navigateTo('modules')" class="bg-accent-DEFAULT text-slate-900 px-6 py-3 rounded-xl font-bold hover:bg-yellow-400 transition shadow-lg flex items-center gap-2">Mulai Belajar <i data-lucide="arrow-right" class="w-4 h-4"></i></button><button onclick="navigateTo('leaderboard')" class="bg-white/20 px-6 py-3 rounded-xl font-semibold hover:bg-white/30 transition border border-white/30 flex items-center gap-2"><i data-lucide="trophy" class="w-4 h-4"></i> Peringkat</button></div></div>
+                        <div class="absolute right-0 top-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div><div class="absolute right-20 bottom-0 w-40 h-40 bg-accent-DEFAULT/20 rounded-full blur-2xl translate-y-1/3"></div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                        <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 hover:shadow-md transition"><div class="flex justify-between items-start mb-2"><p class="text-sm text-gray-500">Total Koin</p><div class="p-2 bg-yellow-100 dark:bg-yellow-900/30 rounded-lg text-accent-dark"><i data-lucide="gem" class="w-5 h-5"></i></div></div><h3 class="text-3xl font-bold text-gray-900 dark:text-white">${appState.user.coins}</h3></div>
+                        <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 hover:shadow-md transition"><div class="flex justify-between items-start mb-2"><p class="text-sm text-gray-500">Modul Selesai</p><div class="p-2 bg-primary-100 dark:bg-primary-900/30 rounded-lg text-primary-600"><i data-lucide="book-open" class="w-5 h-5"></i></div></div><div class="flex items-end gap-2"><h3 class="text-3xl font-bold text-gray-900 dark:text-white">${completed}/${modules.length}</h3><span class="text-sm font-bold text-primary-600 mb-1">(${progress}%)</span></div><div class="w-full bg-gray-200 dark:bg-slate-700 rounded-full h-1.5 mt-3"><div class="bg-primary-600 h-1.5 rounded-full" style="width: ${progress}%"></div></div></div>
+                        <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 hover:shadow-md transition"><div class="flex justify-between items-start mb-2"><p class="text-sm text-gray-500">Level Anda</p><div class="p-2 bg-purple-100 dark:bg-purple-900/30 rounded-lg text-purple-600"><i data-lucide="award" class="w-5 h-5"></i></div></div><h3 class="text-3xl font-bold text-purple-600 mt-1">${appState.user.level}</h3></div>
+                    </div>
+                    <div class="w-full h-1.5 bg-gradient-to-r from-transparent via-gray-300 dark:via-slate-600 to-transparent my-12 opacity-40 rounded-full"></div>
+                    <div class="mb-12">
+                        <div class="text-center mb-10 relative"><h2 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-300 relative z-10">Layanan Unggulan</h2><p class="text-gray-500 dark:text-gray-400 mt-2">Pilih metode belajar yang paling pas buat gaya hidupmu.</p><div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-primary-500/10 blur-3xl rounded-full -z-0"></div></div>
+                        <div class="grid md:grid-cols-3 gap-8">
+                            <div class="group relative bg-white dark:bg-slate-800 rounded-3xl p-1 shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 cursor-pointer" onclick="navigateTo('modules')"><div class="absolute inset-0 bg-gradient-to-r from-blue-400 to-cyan-300 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10 blur-sm"></div><div class="h-full bg-white dark:bg-slate-800 rounded-[22px] p-6 flex flex-col relative overflow-hidden"><div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity"><i data-lucide="book-open" class="w-24 h-24 text-blue-500 transform rotate-12 translate-x-4 -translate-y-4"></i></div><div class="w-14 h-14 bg-blue-50 dark:bg-blue-900/20 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-inner"><i data-lucide="book-open" class="w-7 h-7 text-blue-600 dark:text-blue-400"></i></div><h3 class="font-bold text-xl mb-3 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">Modul Pembelajaran</h3><p class="text-gray-500 dark:text-gray-400 text-sm mb-6 leading-relaxed">Akses materi terstruktur mulai dari dasar hingga mahir.</p><div class="mt-auto flex items-center justify-between"><span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-xs font-bold rounded-full">Gratis</span><span class="w-8 h-8 rounded-full bg-gray-100 dark:bg-slate-700 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors duration-300"><i data-lucide="arrow-right" class="w-4 h-4"></i></span></div></div></div>
+                            <div class="group relative bg-white dark:bg-slate-800 rounded-3xl p-1 shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 cursor-pointer" onclick="navigateTo('pro_class')"><div class="absolute inset-0 bg-gradient-to-r from-purple-500 to-pink-500 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10 blur-sm"></div><div class="h-full bg-white dark:bg-slate-800 rounded-[22px] p-6 flex flex-col relative overflow-hidden"><div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity"><i data-lucide="crown" class="w-24 h-24 text-purple-500 transform rotate-12 translate-x-4 -translate-y-4"></i></div><div class="w-14 h-14 bg-purple-50 dark:bg-purple-900/20 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-inner"><i data-lucide="crown" class="w-7 h-7 text-purple-600 dark:text-purple-400"></i></div><h3 class="font-bold text-xl mb-3 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">Kelas Pro</h3><p class="text-gray-500 dark:text-gray-400 text-sm mb-6 leading-relaxed">Mentoring eksklusif dan sertifikasi profesional.</p><div class="mt-auto flex items-center justify-between"><span class="px-3 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 text-xs font-bold rounded-full">Premium</span><span class="w-8 h-8 rounded-full bg-gray-100 dark:bg-slate-700 flex items-center justify-center group-hover:bg-purple-600 group-hover:text-white transition-colors duration-300"><i data-lucide="arrow-right" class="w-4 h-4"></i></span></div></div></div>
+                            <div class="group relative bg-white dark:bg-slate-800 rounded-3xl p-1 shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 cursor-pointer" onclick="navigateTo('fintech_digital')"><div class="absolute inset-0 bg-gradient-to-r from-emerald-400 to-teal-400 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10 blur-sm"></div><div class="h-full bg-white dark:bg-slate-800 rounded-[22px] p-6 flex flex-col relative overflow-hidden"><div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity"><i data-lucide="zap" class="w-24 h-24 text-emerald-500 transform rotate-12 translate-x-4 -translate-y-4"></i></div><div class="w-14 h-14 bg-emerald-50 dark:bg-emerald-900/20 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-inner"><i data-lucide="smartphone" class="w-7 h-7 text-emerald-600 dark:text-emerald-400"></i></div><h3 class="font-bold text-xl mb-3 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">Fintech Digital</h3><p class="text-gray-500 dark:text-gray-400 text-sm mb-6 leading-relaxed">Berita industri terkini dan tren masa depan.</p><div class="mt-auto flex items-center justify-between"><span class="px-3 py-1 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 text-xs font-bold rounded-full">Tren Baru</span><span class="w-8 h-8 rounded-full bg-gray-100 dark:bg-slate-700 flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-white transition-colors duration-300"><i data-lucide="arrow-right" class="w-4 h-4"></i></span></div></div></div>
+                        </div>
+                    </div>
+                    <div class="w-full h-1.5 bg-gradient-to-r from-transparent via-gray-300 dark:via-slate-600 to-transparent my-12 opacity-40 rounded-full"></div>
+                    <div class="mb-16"><div class="flex items-center justify-between mb-6"><div><h2 class="text-2xl font-bold text-gray-900 dark:text-white">Kata Mereka</h2><p class="text-gray-500 text-sm">Cerita sukses dari komunitas Finlite Academy.</p></div><button onclick="openModal('testimonial-modal')" class="bg-white dark:bg-slate-800 text-primary-600 dark:text-primary-400 border border-gray-200 dark:border-slate-700 px-4 py-2 rounded-xl text-sm font-bold hover:bg-gray-50 dark:hover:bg-slate-700 transition flex items-center gap-2 shadow-sm"><i data-lucide="pen-tool" class="w-4 h-4"></i> Tulis Ulasan</button></div><div class="grid md:grid-cols-2 gap-6">${testimonialsHtml}</div></div>
+                    <footer class="mt-12 pt-8 border-t border-gray-200 dark:border-slate-700 text-center"><div class="flex justify-center gap-6 mb-4"><a href="#" class="text-gray-400 hover:text-primary-600 transition"><i data-lucide="instagram" class="w-5 h-5"></i></a><a href="#" class="text-gray-400 hover:text-primary-600 transition"><i data-lucide="twitter" class="w-5 h-5"></i></a><a href="#" class="text-gray-400 hover:text-primary-600 transition"><i data-lucide="linkedin" class="w-5 h-5"></i></a></div><p class="text-sm text-gray-500">© 2025 Finlite Academy. All rights reserved.</p></footer>
+                </main>
+            `;
+        }
+
+        // --- FINTECH DIGITAL VIEW ---
+        function FintechDigitalView() {
+            const templates = digitalProductsDatabase.filter(p => p.type === 'template');
+            const ebooks = digitalProductsDatabase.filter(p => p.type === 'ebook');
+
+            const renderProductCard = (product, colorClass, iconName) => `
+                <div class="group bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-sm border border-gray-100 dark:border-slate-700 hover:shadow-xl transition duration-300 hover:-translate-y-1 flex flex-col h-full">
+                    <div class="relative h-48 overflow-hidden bg-gray-100 dark:bg-slate-700">
+                        <img src="${product.image}" alt="${product.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute top-3 left-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md px-3 py-1 rounded-lg text-xs font-bold text-gray-800 dark:text-white flex items-center gap-1 shadow-sm">
+                            <i data-lucide="${iconName}" class="w-3 h-3 ${colorClass}"></i> ${product.type === 'template' ? 'Template' : 'E-Book'}
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2 leading-snug group-hover:text-primary-600 transition-colors">${product.title}</h3>
+                        <p class="text-gray-500 dark:text-gray-400 text-sm mb-6 line-clamp-2 flex-grow">${product.desc}</p>
+                        
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-100 dark:border-slate-700">
+                            <div>
+                                <p class="text-xs text-gray-400 mb-0.5">Harga</p>
+                                <p class="text-xl font-bold text-gray-900 dark:text-white">${formatRupiah(product.price)}</p>
+                            </div>
+                            <button onclick="openPaymentModal('${product.id}')" class="bg-gray-900 dark:bg-white text-white dark:text-slate-900 hover:bg-gray-800 dark:hover:bg-gray-100 px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2">
+                                Beli <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            return `
+                ${Navbar()}
+                <div class="max-w-7xl mx-auto px-4 py-12 animate-fade-in">
+                    <!-- Header -->
+                    <div class="text-center mb-16 relative">
+                        <div class="inline-block p-3 bg-emerald-100 dark:bg-emerald-900/30 rounded-2xl mb-4">
+                            <i data-lucide="shopping-bag" class="w-8 h-8 text-emerald-600"></i>
+                        </div>
+                        <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">Finlite Digital Store</h2>
+                        <p class="text-gray-500 max-w-xl mx-auto text-lg">Koleksi alat bantu keuangan dan bacaan inspiratif untuk mempercepat perjalanan finansialmu.</p>
+                        <!-- Background Glow -->
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-emerald-500/10 blur-3xl rounded-full -z-10"></div>
+                    </div>
+
+                    <!-- Section: Templates -->
+                    <div class="mb-16">
+                        <div class="flex items-center gap-3 mb-8">
+                            <div class="w-1 h-8 bg-blue-500 rounded-full"></div>
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white">Template Digital</h3>
+                        </div>
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            ${templates.map(p => renderProductCard(p, 'text-blue-500', 'layout-template')).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Section: Ebooks -->
+                    <div class="mb-8">
+                        <div class="flex items-center gap-3 mb-8">
+                            <div class="w-1 h-8 bg-orange-500 rounded-full"></div>
+                            <h3 class="text-2xl font-bold text-gray-900 dark:text-white">E-Book Premium</h3>
+                        </div>
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            ${ebooks.map(p => renderProductCard(p, 'text-orange-500', 'book-open')).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- PRO CLASS VIEW ---
+        function ProClassView() {
+            return `
+                ${Navbar()}
+                <div class="max-w-7xl mx-auto px-4 py-12 animate-fade-in">
+                    <div class="text-center mb-12">
+                        <div class="w-20 h-20 bg-primary-100 dark:bg-primary-900/30 rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner"><i data-lucide="crown" class="w-10 h-10 text-primary-600"></i></div>
+                        <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">Kelas Pro Finlite</h2>
+                        <p class="text-gray-500 max-w-2xl mx-auto text-lg">Investasikan diri Anda dengan pengetahuan mendalam dari para ahli.</p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        ${proClassesDatabase.map(cls => `
+                            <div class="group bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-lg border border-gray-100 dark:border-slate-700 hover:shadow-2xl transition duration-300 flex flex-col h-full hover:-translate-y-2">
+                                <div class="relative h-48 overflow-hidden">
+                                    <img src="${cls.image}" alt="${cls.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                                    <div class="absolute top-4 right-4 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-gray-800 dark:text-white shadow-sm border border-gray-200 dark:border-slate-600">${cls.level}</div>
+                                </div>
+                                <div class="p-6 flex flex-col flex-grow">
+                                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3 line-clamp-2 leading-tight group-hover:text-primary-600 transition-colors">${cls.title}</h3>
+                                    <div class="flex items-center gap-2 mb-4"><div class="w-8 h-8 rounded-full bg-gray-100 dark:bg-slate-700 flex items-center justify-center text-xs font-bold text-gray-600 dark:text-gray-300">${cls.speaker.charAt(0)}</div><span class="text-sm text-gray-600 dark:text-gray-400 font-medium">${cls.speaker}</span></div>
+                                    <div class="flex items-center gap-1 mb-6"><i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i><span class="font-bold text-gray-900 dark:text-white text-sm">${cls.rating}</span><span class="text-gray-400 text-xs ml-1">(120+ Ulasan)</span></div>
+                                    <div class="mt-auto pt-4 border-t border-gray-100 dark:border-slate-700">
+                                        <div class="mb-4"><p class="text-xs text-gray-500 mb-1">Harga Kelas</p><p class="text-2xl font-bold text-primary-600">${formatRupiah(cls.price)}</p></div>
+                                        <button onclick="openPaymentModal('${cls.id}')" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-bold py-3 rounded-xl transition shadow-lg shadow-primary-600/20 flex items-center justify-center gap-2">Daftar Sekarang <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- Other Views ---
+        function AboutView() { 
+            return `
+                ${Navbar()}
+                <div class="max-w-7xl mx-auto px-4 py-12 animate-fade-in">
+                    <!-- Hero Section -->
+                    <div class="text-center mb-16 relative">
+                        <h2 class="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-purple-600 mb-6 relative z-10">Membangun Masa Depan Finansial</h2>
+                        <p class="text-xl text-gray-500 max-w-3xl mx-auto leading-relaxed relative z-10">Finlite Academy hadir dengan visi sederhana: membuat literasi keuangan dapat diakses, dipahami, dan dipraktikkan oleh siapa saja, di mana saja.</p>
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-primary-500/10 blur-3xl rounded-full -z-0"></div>
+                    </div>
+
+                    <!-- Stats Section -->
+                    <div class="grid md:grid-cols-4 gap-6 mb-20 text-center">
+                        <div class="p-6 bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 hover:-translate-y-1 transition duration-300">
+                            <h3 class="text-4xl font-bold text-primary-600 mb-2">50K+</h3>
+                            <p class="text-gray-500 dark:text-gray-400 font-medium">Siswa Terdaftar</p>
+                        </div>
+                        <div class="p-6 bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 hover:-translate-y-1 transition duration-300">
+                            <h3 class="text-4xl font-bold text-primary-600 mb-2">100+</h3>
+                            <p class="text-gray-500 dark:text-gray-400 font-medium">Modul Materi</p>
+                        </div>
+                        <div class="p-6 bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 hover:-translate-y-1 transition duration-300">
+                            <h3 class="text-4xl font-bold text-primary-600 mb-2">25+</h3>
+                            <p class="text-gray-500 dark:text-gray-400 font-medium">Mentor Ahli</p>
+                        </div>
+                        <div class="p-6 bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700 hover:-translate-y-1 transition duration-300">
+                            <h3 class="text-4xl font-bold text-primary-600 mb-2">4.9</h3>
+                            <p class="text-gray-500 dark:text-gray-400 font-medium">Rating Kepuasan</p>
+                        </div>
+                    </div>
+
+                    <!-- Vision & Mission -->
+                    <div class="grid md:grid-cols-2 gap-12 mb-24 items-center">
+                        <div class="relative">
+                            <div class="absolute inset-0 bg-primary-600 rounded-3xl rotate-6 opacity-10"></div>
+                            <img src="https://placehold.co/600x400/3b82f6/ffffff?text=Visi+Finlite" alt="Visi Kami" class="relative rounded-3xl shadow-2xl w-full object-cover">
+                        </div>
+                        <div class="space-y-8">
+                            <div>
+                                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs font-bold mb-3">VISI KAMI</div>
+                                <h3 class="text-3xl font-bold text-gray-900 dark:text-white mb-3">Kebebasan Finansial untuk Semua</h3>
+                                <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Kami bermimpi tentang Indonesia di mana setiap individu memiliki pengetahuan dan alat untuk mengelola keuangan mereka dengan bijak, berinvestasi untuk masa depan, dan mencapai kemandirian finansial tanpa rasa takut.</p>
+                            </div>
+                            <div>
+                                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-xs font-bold mb-3">MISI KAMI</div>
+                                <h3 class="text-3xl font-bold text-gray-900 dark:text-white mb-3">Edukasi yang Menguatkan</h3>
+                                <p class="text-gray-600 dark:text-gray-300 leading-relaxed">Menyediakan platform edukasi yang inklusif, interaktif, dan berbasis data yang menghubungkan pelajar dengan pakar industri, serta menyediakan alat praktis untuk perencanaan keuangan nyata.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Team Section -->
+                    <div class="mb-24">
+                        <h2 class="text-3xl font-bold text-center text-gray-900 dark:text-white mb-12">Di Balik Layar Finlite</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <!-- Member 1 -->
+                            <div class="group relative bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 text-center">
+                                <div class="h-64 bg-gray-100 dark:bg-slate-700 overflow-hidden">
+                                    <img src="https://placehold.co/400x400/1e40af/ffffff?text=CEO" class="w-full h-full object-cover transition duration-500 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                                </div>
+                                <div class="p-6">
+                                    <h4 class="text-lg font-bold text-gray-900 dark:text-white">Haykal Hakiki S.Bns</h4>
+                                    <p class="text-primary-600 font-medium mb-2 text-sm">Chief Executive Officer</p>
+                                    <p class="text-gray-500 dark:text-gray-400 text-xs">Visioner di balik revolusi literasi keuangan Indonesia.</p>
+                                </div>
+                            </div>
+                            <!-- Member 2 -->
+                            <div class="group relative bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 text-center">
+                                <div class="h-64 bg-gray-100 dark:bg-slate-700 overflow-hidden">
+                                    <img src="https://placehold.co/400x400/7c3aed/ffffff?text=CTO" class="w-full h-full object-cover transition duration-500 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                                </div>
+                                <div class="p-6">
+                                    <h4 class="text-lg font-bold text-gray-900 dark:text-white">Aisha Novira S.Bns</h4>
+                                    <p class="text-primary-600 font-medium mb-2 text-sm">Chief Technology Officer</p>
+                                    <p class="text-gray-500 dark:text-gray-400 text-xs">Arsitek sistem yang memastikan keamanan data pengguna.</p>
+                                </div>
+                            </div>
+                            <!-- Member 3 -->
+                            <div class="group relative bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 text-center">
+                                <div class="h-64 bg-gray-100 dark:bg-slate-700 overflow-hidden">
+                                    <img src="https://placehold.co/400x400/059669/ffffff?text=CPO" class="w-full h-full object-cover transition duration-500 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                                </div>
+                                <div class="p-6">
+                                    <h4 class="text-lg font-bold text-gray-900 dark:text-white">Olla Giare S.Bns</h4>
+                                    <p class="text-primary-600 font-medium mb-2 text-sm">Chief Product Officer</p>
+                                    <p class="text-gray-500 dark:text-gray-400 text-xs">Merancang kurikulum dan pengalaman belajar yang efektif.</p>
+                                </div>
+                            </div>
+                            <!-- Member 4 -->
+                            <div class="group relative bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 text-center">
+                                <div class="h-64 bg-gray-100 dark:bg-slate-700 overflow-hidden">
+                                    <img src="https://placehold.co/400x400/d97706/ffffff?text=CFO" class="w-full h-full object-cover transition duration-500 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                                </div>
+                                <div class="p-6">
+                                    <h4 class="text-lg font-bold text-gray-900 dark:text-white">Johara S.Bns</h4>
+                                    <p class="text-primary-600 font-medium mb-2 text-sm">Chief Financial Officer</p>
+                                    <p class="text-gray-500 dark:text-gray-400 text-xs">Ahli strategi keuangan untuk pertumbuhan berkelanjutan.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact/CTA Section -->
+                    <div class="bg-gradient-to-r from-primary-900 to-slate-900 rounded-3xl p-8 md:p-16 text-center text-white relative overflow-hidden">
+                        <div class="relative z-10">
+                            <h2 class="text-3xl md:text-4xl font-bold mb-6">Siap Mengubah Masa Depanmu?</h2>
+                            <p class="text-primary-100 mb-8 max-w-2xl mx-auto text-lg">Bergabunglah dengan komunitas pembelajar Finlite dan mulai ambil kendali atas keuanganmu hari ini.</p>
+                            <div class="flex flex-col md:flex-row justify-center gap-4">
+                                <button onclick="navigateTo('modules')" class="bg-accent-DEFAULT hover:bg-accent-dark text-slate-900 font-bold py-3 px-8 rounded-xl transition shadow-lg transform hover:-translate-y-1">
+                                    Mulai Belajar Gratis
+                                </button>
+                                <button onclick="window.location.href='mailto:hello@finlite.id'" class="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white font-bold py-3 px-8 rounded-xl transition shadow-sm border border-white/20 flex items-center justify-center gap-2">
+                                    <i data-lucide="mail" class="w-5 h-5"></i> Hubungi Kami
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Decor -->
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-primary-500/20 rounded-full blur-3xl translate-x-1/2 -translate-y-1/2"></div>
+                        <div class="absolute bottom-0 left-0 w-64 h-64 bg-purple-500/20 rounded-full blur-3xl -translate-x-1/2 translate-y-1/2"></div>
+                    </div>
+                    
+                    <footer class="mt-16 pt-8 border-t border-gray-200 dark:border-slate-700 text-center">
+                        <div class="flex justify-center gap-6 mb-4">
+                            <a href="#" class="text-gray-400 hover:text-primary-600 transition"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-primary-600 transition"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-primary-600 transition"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                        </div>
+                        <p class="text-sm text-gray-500">© 2025 Finlite Academy. Jakarta, Indonesia.</p>
+                    </footer>
+                </div>
+            `;
+        }
+
+        function ModulesView() {
+            const modules = getModules();
+            return `${Navbar()}<div class="max-w-7xl mx-auto px-4 py-8 animate-fade-in"><h2 class="text-2xl font-bold mb-6 dark:text-white">Daftar Modul</h2><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">${modules.map(m => `<div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border dark:border-slate-700 hover:shadow-lg transition cursor-pointer" onclick="navigateTo('module_detail', {id: '${m.id}'})"><h3 class="font-bold dark:text-white mb-1">${m.title}</h3><p class="text-sm text-gray-500">${m.desc}</p></div>`).join('')}</div></div>`;
+        }
+        
+        function ModuleDetailView() { 
+            const moduleId = currentParams.id; 
+            const module = modulesDatabase.find(m => m.id === moduleId); 
+            if (!module) return navigateTo('home'); 
+            
+            if (!currentParams.tab) currentParams.tab = 'article'; 
+            const tabs = [{id:'article',label:'📖 Artikel'},{id:'video',label:'🎥 Video'},{id:'infographic',label:'📊 Infografis'},{id:'quiz',label:'🧠 Kuis'}]; 
+            
+            // Logic to render content based on tab
+            let contentHtml = '';
+            if (currentParams.tab === 'article') {
+                contentHtml = module.content.article;
+            } else if (currentParams.tab === 'video') {
+                contentHtml = `
+                    <div class="aspect-video rounded-2xl overflow-hidden shadow-lg bg-black">
+                        <iframe class="w-full h-full" src="${module.content.video}" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <div class="mt-6 text-center text-gray-500 text-sm">
+                        <p>Video materi pembelajaran interaktif.</p>
+                    </div>
+                `;
+            } else if (currentParams.tab === 'infographic') {
+                contentHtml = `
+                    <div class="flex justify-center">
+                        <img src="${module.content.infographic}" alt="Infografis ${module.title}" class="rounded-2xl shadow-lg max-w-full h-auto">
+                    </div>
+                `;
+            } else if (currentParams.tab === 'quiz') {
+                // Simple Quiz Logic
+                contentHtml = `
+                    <div class="space-y-6">
+                        ${module.content.quiz.length > 0 ? module.content.quiz.map((q, idx) => `
+                            <div class="bg-white dark:bg-slate-700 p-6 rounded-2xl border border-gray-100 dark:border-slate-600">
+                                <p class="font-bold text-lg mb-4 dark:text-white">${idx + 1}. ${q.q}</p>
+                                <div class="space-y-2">
+                                    ${q.options.map((opt, oIdx) => `
+                                        <button onclick="checkAnswer(this, ${q.a === oIdx})" class="w-full text-left px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-500 hover:bg-gray-50 dark:hover:bg-slate-600 transition dark:text-gray-200">
+                                            ${opt}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `).join('') : '<p class="text-center text-gray-500">Kuis belum tersedia untuk modul ini.</p>'}
+                    </div>
+                `;
+            }
+
+            return `
+                ${Navbar()}
+                <div class="max-w-4xl mx-auto px-4 py-8 animate-fade-in">
+                    <button onclick="navigateTo('modules')" class="mb-4 text-gray-500 hover:text-primary-600 flex gap-1 items-center transition">
+                        <i data-lucide="arrow-left" class="w-5 h-5"></i> Kembali ke Daftar Modul
+                    </button>
+                    
+                    <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-xl overflow-hidden border dark:border-slate-700 min-h-[600px]">
+                        <!-- Header Content -->
+                        <div class="p-8 border-b dark:border-slate-700 bg-gray-50 dark:bg-slate-800/50">
+                            <h1 class="text-3xl font-extrabold text-gray-900 dark:text-white mb-2">${module.title}</h1>
+                            <p class="text-gray-500 dark:text-gray-400">${module.desc}</p>
+                        </div>
+                        
+                        <!-- Tabs -->
+                        <div class="flex overflow-x-auto border-b dark:border-slate-700 px-6 pt-2 sticky top-16 bg-white dark:bg-slate-800 z-20">
+                            ${tabs.map(t => `
+                                <button onclick="changeTab('${t.id}')" class="px-6 py-4 font-semibold text-sm transition border-b-2 ${currentParams.tab === t.id ? 'text-primary-600 border-primary-600 dark:text-primary-400 dark:border-primary-400' : 'text-gray-500 border-transparent hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'}">
+                                    ${t.label}
+                                </button>
+                            `).join('')}
+                        </div>
+                        
+                        <!-- Main Content Area -->
+                        <div class="p-8 leading-relaxed">
+                            ${contentHtml}
+                        </div>
+                    </div>
+                </div>
+            `; 
+        }
+
+        function checkAnswer(btn, isCorrect) {
+            // Reset parent buttons
+            const parent = btn.parentElement;
+            const buttons = parent.querySelectorAll('button');
+            buttons.forEach(b => {
+                b.classList.remove('bg-green-100', 'border-green-500', 'text-green-800', 'bg-red-100', 'border-red-500', 'text-red-800');
+                b.disabled = true;
+            });
+
+            if (isCorrect) {
+                btn.classList.add('bg-green-100', 'border-green-500', 'text-green-800');
+                // Optional: Add coins logic here
+                showToast('Jawaban Benar! 🎉', 'success');
+            } else {
+                btn.classList.add('bg-red-100', 'border-red-500', 'text-red-800');
+                showToast('Jawaban Salah, coba lagi nanti.', 'error');
+            }
+        }
+
+        function changeTab(id) { currentParams.tab = id; renderApp(); }
+        
+        function LoginView() {
+            return `
+                <div class="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-slate-900 px-4 animate-fade-in">
+                    <div class="max-w-md w-full bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-xl">
+                        <div class="text-center mb-8">
+                             <div class="bg-primary-100 p-3 rounded-2xl inline-block mb-4"><i data-lucide="graduation-cap" class="w-8 h-8 text-primary-600"></i></div>
+                             <h1 class="text-2xl font-bold dark:text-white">Selamat Datang</h1>
+                             <p class="text-gray-500 text-sm mt-2">Masuk untuk memulai perjalanan finansialmu.</p>
+                        </div>
+                        <form onsubmit="handleLogin(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nama Lengkap</label>
+                                <input type="text" id="login-name" required placeholder="Nama Anda" class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:bg-slate-700 dark:border-slate-600 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Alamat Email</label>
+                                <input type="email" id="login-email" required placeholder="email@contoh.com" class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:bg-slate-700 dark:border-slate-600 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none transition">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Kata Sandi</label>
+                                <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:bg-slate-700 dark:border-slate-600 dark:text-white focus:ring-2 focus:ring-primary-500 outline-none transition">
+                            </div>
+                            <button type="submit" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-bold py-3 rounded-xl transition shadow-lg mt-6">
+                                Masuk Sekarang
+                            </button>
+                        </form>
+                        <p class="text-center text-xs text-gray-400 mt-6">
+                            Dengan masuk, Anda menyetujui Syarat & Ketentuan kami.
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const name = document.getElementById('login-name').value;
+            const email = document.getElementById('login-email').value;
+            
+            // Simple validation could go here if needed
+            
+            appState.user.name = name;
+            appState.user.email = email;
+            saveState();
+            
+            showToast(`Selamat datang, ${name}!`, 'success');
+            navigateTo('home');
+        }
+
+        function LeaderboardView() { return `${Navbar()}<div class="max-w-2xl mx-auto px-4 py-8 animate-fade-in"><h2 class="text-2xl font-bold mb-6 dark:text-white text-center">Papan Peringkat</h2><p class="text-center text-gray-500">Segera hadir.</p></div>`; }
+
+        function renderApp() {
+            const app = document.getElementById('app');
+            const routes = { 'login': LoginView, 'home': HomeView, 'modules': ModulesView, 'module_detail': ModuleDetailView, 'pro_class': ProClassView, 'fintech_digital': FintechDigitalView, 'about': AboutView, 'leaderboard': LeaderboardView, 'profile': HomeView };
+            app.innerHTML = routes[currentPage] ? routes[currentPage]() : HomeView();
+            lucide.createIcons();
+        }
+
+        if(!appState.user.name) navigateTo('login');
+        else renderApp();
+    </script>
+</body>
+</html>
